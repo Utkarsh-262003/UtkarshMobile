@@ -28,7 +28,7 @@ The app lives in the `utkarsh-mobile/` folder of this repository, so Vercel must
 2. In Vercel: **Add New… → Project → Import** the `UtkarshMobile` repository.
 3. In **Configure Project**, set **Root Directory** to `utkarsh-mobile` (click *Edit* next to Root Directory and pick the folder).
 4. Leave the defaults. Vercel detects **Next.js**, runs `npm install` with the committed `package-lock.json`, then `next build`. No environment variables are needed.
-5. Click **Deploy**. Later pushes to the same branch redeploy automatically. Pushes to other branches get preview URLs.
+5. Click **Deploy**. Vercel builds the repository's default branch for production, which is currently `claude/nifty-volta-mctknp`, the branch with the app. If you later make `main` the default, merge into it, or set **Project → Settings → Git → Production Branch**. Later pushes redeploy automatically, and pushes to other branches get preview URLs.
 
 Using the CLI instead: `npm i -g vercel`, then run `vercel` from inside `utkarsh-mobile/` and answer the prompts. Or run `vercel --cwd utkarsh-mobile` from the repo root.
 
@@ -77,10 +77,10 @@ Every field that could block a flow has a **"Use test value"** link. The values 
 
 ## What was tested
 
-Production build (`next build && next start`) in Chromium via Playwright:
+A fresh clone builds with `npm ci && next build`, the same as Vercel. The tests ran against the production build (`next build && next start`) in Chromium via Playwright:
 
-- **Every route** at 1440px and 320px, light and dark: no console errors, no horizontal scrolling, one `<h1>` per page, and every button, link and field has an accessible name.
-- **End-to-end flows**, checked against the saved state rather than just the screen:
+- **Every route** at 1440px and 320px, light and dark, both signed out and signed in with a full cart: no console or hydration errors, no horizontal scrolling, one `<h1>` per page, and every button, link and field has an accessible name.
+- **End-to-end flows**, run twice (at 1440px light, and at 320px dark with reduced motion) and checked against the saved state rather than just the screen:
   - home line builder → cart → checkout (declined card, then the approved one) → receipt → account
   - signed-out refill
   - eSIM activation
