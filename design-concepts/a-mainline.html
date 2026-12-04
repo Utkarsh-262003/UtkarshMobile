@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept A · Mainline: transit wayfinding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Grain · structure: workbench · tone: technical (wayfinding)
+ * knobs: rule-weight=1px, accent=route-lines-only, spine=left-flush, density=packed, type=display+body same family + mono, entry=masthead
+ * critique: P4 H4 S5 R4
+ */
+:root {
+  --font-display: "Overpass", system-ui, sans-serif;
+  --font-mono: "Overpass Mono", ui-monospace, monospace;
+  --paper: #F3F2EC; --paper-2: #E8E6DE; --ink: #16181D; --ink-2: #4A4E57; --rule: #CBC8BE;
+  --sign: #111419; --sign-ink: #F2C14E; --sign-dim: #8A8F99;
+  --r-local: #1E9457; --r-metro: #2B5FE0; --r-express: #D99A00; --r-unl: #D3283F;
+  --focus: #2B5FE0;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  --radius: 6px;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper: #0E1116; --paper-2: #161A21; --ink: #ECEAE3; --ink-2: #A3A7B0; --rule: #2A2F38;
+  --sign: #05070A; --r-metro: #5B86F2; --r-local: #2DB36E; --focus: #8FB0FF;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--font-display); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--s5); }
+.mono { font-family: var(--font-mono); letter-spacing: .02em; }
+
+/* masthead */
+.strip { border-bottom: 1px solid var(--rule); font: 600 12px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
+.strip .wrap { display: flex; justify-content: space-between; gap: var(--s4); padding-block: var(--s3); }
+.strip nav { display: flex; gap: var(--s5); }
+.strip a { text-decoration: none; }
+.strip a:hover { color: var(--ink); }
+.tag { display: inline-flex; align-items: center; gap: var(--s2); }
+.tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--r-express); }
+header.top .wrap { display: flex; align-items: center; gap: var(--s6); padding-block: var(--s4); }
+.logo { display: flex; align-items: center; gap: var(--s3); text-decoration: none; font-weight: 900; font-size: 24px; letter-spacing: -.02em; }
+.logo svg { flex: none; }
+.mainnav { display: flex; gap: var(--s5); font-weight: 600; }
+.mainnav a { text-decoration: none; padding-block: var(--s2); border-bottom: 2px solid transparent; }
+.mainnav a:hover { border-color: var(--ink); }
+.tools { margin-left: auto; display: flex; align-items: center; gap: var(--s3); }
+.iconbtn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; background: transparent; cursor: pointer; }
+.iconbtn:hover { border-color: var(--ink); }
+.iconbtn:active { transform: translateY(1px); }
+.btn { display: inline-flex; align-items: center; gap: var(--s2); height: 48px; padding: 0 var(--s5); border-radius: var(--radius); border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 800; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color .15s, color .15s; }
+.btn:hover { background: transparent; color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn.sm { height: 40px; padding: 0 var(--s4); font-size: 14px; }
+
+/* hero / workbench */
+.hero { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s8); padding-block: var(--s8); align-items: start; }
+.eyebrow { font: 600 12px/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--ink-2); margin: 0 0 var(--s5); }
+h1 { font-weight: 900; font-size: clamp(44px, 6.4vw, 88px); line-height: .92; letter-spacing: -.035em; margin: 0 0 var(--s5); }
+.lede { font-size: 19px; color: var(--ink-2); max-width: 44ch; margin: 0 0 var(--s6); }
+.ctas { display: flex; gap: var(--s3); flex-wrap: wrap; }
+.legend { margin-top: var(--s7); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s5); padding-top: var(--s5); border-top: 1px solid var(--rule); }
+.legend div { display: flex; gap: var(--s3); align-items: baseline; font-size: 14px; }
+.legend b { font-weight: 800; }
+.legend span.sw { width: 22px; height: 6px; border-radius: 3px; flex: none; transform: translateY(-3px); }
+.legend small { color: var(--ink-2); font-family: var(--font-mono); font-size: 12px; }
+
+.bench { border: 1px solid var(--rule); border-radius: 10px; background: var(--paper-2); }
+.bench-head { display: flex; justify-content: space-between; align-items: center; padding: var(--s4) var(--s5); border-bottom: 1px solid var(--rule); font: 600 12px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); }
+.map { display: block; width: 100%; height: auto; }
+.route { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.route.draw { animation: draw 1.1s cubic-bezier(.6,0,.2,1) both; }
+@keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+.st { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.maplabel { font: 600 13px var(--font-mono); fill: var(--ink); }
+.maplabel.dim { fill: var(--ink-2); font-weight: 400; }
+.rows { padding: var(--s3) var(--s5) var(--s5); }
+.row { display: grid; grid-template-columns: 84px minmax(0, 1fr) 40px; align-items: center; gap: var(--s3); padding-block: var(--s3); border-bottom: 1px solid var(--rule); }
+.row .ln { display: flex; align-items: center; gap: var(--s2); font-weight: 800; }
+.row .ln i { width: 12px; height: 12px; border-radius: 50%; border: 3px solid currentColor; }
+.seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: var(--s2) var(--s1); font-size: 13px; font-weight: 600; cursor: pointer; border-right: 1px solid var(--rule); white-space: nowrap; }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: var(--paper); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:active { transform: translateY(1px); }
+.rm { width: 36px; height: 36px; border: 1px solid transparent; background: transparent; border-radius: 50%; cursor: pointer; color: var(--ink-2); }
+.rm:hover { border-color: var(--rule); color: var(--ink); }
+.rm:disabled { opacity: .25; cursor: not-allowed; }
+.total { display: flex; justify-content: space-between; align-items: end; gap: var(--s4); padding-top: var(--s5); flex-wrap: wrap; }
+.total .num { font-weight: 900; font-size: 56px; line-height: .9; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.total .num small { font-size: 18px; font-weight: 600; color: var(--ink-2); letter-spacing: 0; }
+.total .note { font: 400 12px/1.5 var(--font-mono); color: var(--ink-2); margin-top: var(--s2); }
+
+/* departures board */
+.board-sec { padding-block: var(--s9) var(--s8); }
+.sec-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s8); align-items: end; margin-bottom: var(--s6); }
+h2 { font-weight: 900; font-size: clamp(32px, 4vw, 52px); line-height: 1; letter-spacing: -.03em; margin: 0; }
+.sec-head p { margin: 0; color: var(--ink-2); max-width: 56ch; }
+.board { background: var(--sign); color: var(--sign-ink); border-radius: 10px; padding: var(--s5); font-family: var(--font-mono); }
+.board form { display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; padding-bottom: var(--s5); border-bottom: 1px solid #262B33; }
+.board label { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--sign-dim); }
+.board input { height: 48px; width: 180px; background: #0A0C10; border: 1px solid #2E343E; border-radius: var(--radius); color: var(--sign-ink); padding: 0 var(--s4); font: 600 20px var(--font-mono); letter-spacing: .2em; }
+.board input:focus-visible { outline-color: var(--sign-ink); }
+.board .go { height: 48px; padding: 0 var(--s5); background: var(--sign-ink); color: #111419; border: 0; border-radius: var(--radius); font: 800 15px var(--font-display); cursor: pointer; }
+.board .go:hover { background: #FFD877; }
+.board .go:active { transform: translateY(1px); }
+.chips { display: flex; gap: var(--s2); flex-wrap: wrap; margin-left: auto; }
+.chip { height: 32px; padding: 0 var(--s3); border: 1px solid #2E343E; background: transparent; color: #C7CBD3; border-radius: 16px; font: 400 12px var(--font-mono); cursor: pointer; }
+.chip:hover { border-color: var(--sign-ink); color: var(--sign-ink); }
+.chip:active { transform: translateY(1px); }
+.btable { width: 100%; border-collapse: collapse; margin-top: var(--s3); }
+.btable th { text-align: left; font: 400 11px var(--font-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--sign-dim); padding: var(--s3) var(--s2); }
+.btable td { padding: var(--s3) var(--s2); border-top: 1px solid #1E232B; font-size: 18px; font-weight: 600; letter-spacing: .08em; white-space: nowrap; }
+.flap { letter-spacing: 0; display: inline-block; min-width: .66em; text-align: center; background: #1A1F27; margin-right: 2px; border-radius: 2px; padding: 0 1px; }
+.flap.go-anim { animation: flip .08s steps(2) 4; }
+@keyframes flip { 50% { transform: scaleY(.2); } }
+.st-strong { color: #7BE0A6; } .st-partial { color: var(--sign-ink); } .st-limited { color: #FF8A8A; }
+.board .fine { margin: var(--s4) 0 0; font-size: 12px; color: var(--sign-dim); }
+
+/* stations */
+.stations { padding-block: var(--s8) var(--s9); border-top: 1px solid var(--rule); }
+.line-track { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); margin-top: var(--s7); }
+.line-track svg { position: absolute; left: 0; right: 0; top: 10px; width: 100%; height: 12px; overflow: visible; }
+.line-track .rail { stroke: var(--r-metro); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1); }
+.line-track.on .rail { stroke-dashoffset: 0; }
+.stop { position: relative; padding-top: var(--s7); }
+.stop::before { content: ""; position: absolute; top: 2px; left: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--paper); border: 4px solid var(--ink); }
+.stop .n { font: 600 12px var(--font-mono); color: var(--ink-2); letter-spacing: .1em; }
+.stop h3 { margin: var(--s2) 0; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.stop p { margin: 0 0 var(--s3); color: var(--ink-2); font-size: 15px; max-width: 30ch; }
+.stop a { font-weight: 800; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+footer { border-top: 1px solid var(--rule); padding-block: var(--s6); font: 400 12px var(--font-mono); color: var(--ink-2); }
+
+@media (max-width: 960px) {
+  .mainnav { display: none; }
+  .hero .wrap, .sec-head { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .line-track { grid-template-columns: minmax(0, 1fr); }
+  .line-track svg { display: none; }
+  .stop { padding-top: 0; padding-left: var(--s7); }
+  .stop::before { top: 0; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 var(--s4); }
+  .strip nav { display: none; }
+  .hero .wrap { padding-block: var(--s6); }
+  .legend { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr) 36px; }
+  .row .ln { grid-column: 1 / -1; }
+  .seg button { font-size: 12px; }
+  .board input { width: 100%; }
+  .board .go { flex: 1; }
+  .chips { margin-left: 0; }
+  .btable th:nth-child(2), .btable td:nth-child(2), .btable th:nth-child(4), .btable td:nth-child(4) { display: none; }
+  .btable td { font-size: 13px; white-space: normal; padding-inline: var(--s1); }
+  .flap { margin-bottom: 2px; }
+  .board { padding: var(--s4); }
+  .signin { display: none; }
+  header.top .wrap { gap: var(--s3); }
+}
+@media (max-width: 400px) {
+  .seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seg button:nth-child(2) { border-right: 0; }
+  .seg button:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .logo { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route.draw, .flap.go-anim { animation: none; }
+  .line-track .rail { transition: none; stroke-dashoffset: 0; }
+  .train { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap">
+  <span class="tag"><i></i>Concept preview · prices &amp; coverage are sample data</span>
+  <nav><a href="#">Refill</a><a href="#">Activate</a><a href="#">Stores</a><a href="#">Agents</a></nav>
+</div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#" aria-label="Mainline home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 17h28" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="17" r="10" fill="var(--paper)" stroke="currentColor" stroke-width="4"/><circle cx="17" cy="17" r="3.5" fill="var(--r-unl)"/></svg>
+    mainline
+  </a>
+  <nav class="mainnav" aria-label="Main"><a href="#">Plans</a><a href="#">Coverage</a><a href="#">Bring your phone</a><a href="#">Phones</a><a href="#">Lifeline</a><a href="#">Help</a></nav>
+  <div class="tools">
+    <button class="iconbtn" id="theme" aria-label="Switch to dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+    <a class="btn ghost sm signin" href="#">Sign in</a>
+    <a class="btn sm" href="#">Cart · 0</a>
+  </div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Prepaid 5G · No contract · Keep your number</p>
+    <h1>Every line gets its own route.</h1>
+    <p class="lede">Give each phone on your account the plan it actually needs. Add a line, change a plan, and watch the monthly total move before you ever reach checkout.</p>
+    <div class="ctas"><a class="btn" href="#">Build my lines →</a><a class="btn ghost" href="#">Will my phone work?</a></div>
+    <div class="legend" aria-label="Plans">
+      <div><span class="sw" style="background:var(--r-local)"></span><span><b>Local</b> <small>5 GB · $15</small></span></div>
+      <div><span class="sw" style="background:var(--r-metro)"></span><span><b>Metro</b> <small>15 GB · $25</small></span></div>
+      <div><span class="sw" style="background:var(--r-express)"></span><span><b>Express</b> <small>40 GB · $35</small></span></div>
+      <div><span class="sw" style="background:var(--r-unl)"></span><span><b>Unlimited</b> <small>no cap · $50</small></span></div>
+    </div>
+  </div>
+
+  <div class="bench" aria-label="Line builder">
+    <div class="bench-head"><span>Your network map</span><span>Sample pricing</span></div>
+    <svg class="map" id="map" viewBox="0 0 640 300" role="img" aria-label="Route map of your lines"></svg>
+    <div class="rows" id="rows"></div>
+    <div class="rows" style="padding-top:0">
+      <div class="total">
+        <div>
+          <button class="btn ghost sm" id="add">+ Add a line</button>
+          <div class="note" id="savenote">3 or more lines: $5 off every line</div>
+        </div>
+        <div style="text-align:right">
+          <div class="num" id="total">$25<small>/mo</small></div>
+          <div class="note">before taxes &amp; fees · sample</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="board-sec"><div class="wrap">
+  <div class="sec-head">
+    <h2>Check the board before you switch.</h2>
+    <p>Type a ZIP and the board shows what signal to expect there: network, indoor estimate and status. No sign-up, no email.</p>
+  </div>
+  <div class="board">
+    <form id="zipform">
+      <label for="zip">ZIP</label>
+      <input id="zip" inputmode="numeric" maxlength="5" pattern="\d{5}" placeholder="_____" autocomplete="postal-code">
+      <button class="go" type="submit">Check signal</button>
+      <div class="chips"><span class="mono" style="font-size:11px;color:var(--sign-dim);align-self:center">Use test value:</span>
+        <button type="button" class="chip" data-zip="78701">78701</button><button type="button" class="chip" data-zip="59330">59330</button><button type="button" class="chip" data-zip="99950">99950</button></div>
+    </form>
+    <table class="btable" aria-live="polite">
+      <thead><tr><th>ZIP</th><th>Area</th><th>Network</th><th>Indoor</th><th>Status</th></tr></thead>
+      <tbody id="btbody"><tr><td>-----</td><td>AWAITING ZIP</td><td>--</td><td>--</td><td>--</td></tr></tbody>
+    </table>
+    <p class="fine">Results are sample estimates for this concept.</p>
+  </div>
+</div></section>
+
+<section class="stations"><div class="wrap">
+  <div class="sec-head">
+    <h2>Four stops to switch.</h2>
+    <p>Each stop opens the tool that does the job, so nobody gets stranded between pages.</p>
+  </div>
+  <div class="line-track" id="track">
+    <svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><line class="rail" x1="1" y1="6" x2="99" y2="6" pathLength="1"/></svg>
+    <div class="stop"><div class="n">STOP 01</div><h3>Check your ZIP</h3><p>See 5G and LTE where you live and work.</p><a href="#">Coverage board</a></div>
+    <div class="stop"><div class="n">STOP 02</div><h3>Check your phone</h3><p>Enter the IMEI, dial *#06# to find it.</p><a href="#">IMEI check</a></div>
+    <div class="stop"><div class="n">STOP 03</div><h3>Route your lines</h3><p>One plan per line, total shown up front.</p><a href="#">Line builder</a></div>
+    <div class="stop"><div class="n">STOP 04</div><h3>Activate</h3><p>eSIM in minutes, or a SIM card by mail.</p><a href="#">Activate</a></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Mainline is a placeholder name for this concept. All prices, plans and coverage are sample data.</div></footer>
+
+<script>
+const PLANS = [
+  { id: 'local', name: 'Local', price: 15, color: '--r-local' },
+  { id: 'metro', name: 'Metro', price: 25, color: '--r-metro' },
+  { id: 'express', name: 'Express', price: 35, color: '--r-express' },
+  { id: 'unl', name: 'Unlimited', price: 50, color: '--r-unl' },
+];
+let lines = ['metro', 'express'];
+const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+const yFor = (i, n) => 150 + (i - (n - 1) / 2) * (n > 1 ? Math.min(84, 250 / (n - 1)) : 0);
+function routePath(i, n) {
+  const oy = 150, x0 = 70, bend = 150, x1 = 540;
+  const ty = yFor(i, n);
+  const run = Math.abs(ty - oy);
+  return `M${bend} ${oy} L${bend + run} ${ty} H${x1}`;
+}
+function drawMap(animateIndex) {
+  const svg = $('#map'); const n = lines.length;
+  let out = `<line x1="30" y1="150" x2="150" y2="150" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>`;
+  lines.forEach((p, i) => {
+    const plan = PLANS.find(x => x.id === p);
+    const d = routePath(i, n);
+    out += `<path class="route ${i === animateIndex && motionOK ? 'draw' : ''}" d="${d}" stroke="var(${plan.color})" data-i="${i}"/>`;
+    if (motionOK) out += `<circle class="train" r="3.5" fill="var(--paper)"><animateMotion dur="${3 + i * .6}s" repeatCount="indefinite" path="${d}"/></circle>`;
+  });
+  lines.forEach((p, i) => {
+    const plan = PLANS.find(x => x.id === p);
+    const y = yFor(i, n);
+    out += `<circle class="st" cx="540" cy="${y}" r="9"/><text class="maplabel" x="560" y="${y - 2}">L${i + 1}</text><text class="maplabel dim" x="560" y="${y + 13}">${plan.name.toUpperCase()}</text>`;
+  });
+  out += `<circle cx="70" cy="150" r="17" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/><circle cx="70" cy="150" r="5" fill="var(--ink)"/><text class="maplabel dim" x="50" y="186">YOU</text><rect x="138" y="138" width="24" height="24" rx="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>`;
+  svg.innerHTML = out;
+  svg.querySelectorAll('.route').forEach(el => { const L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.setProperty('--len', L); });
+}
+function render(animateIndex) {
+  const rows = $('#rows');
+  rows.innerHTML = lines.map((p, i) => `
+    <div class="row">
+      <div class="ln" style="color:var(${PLANS.find(x => x.id === p).color})"><i></i><span style="color:var(--ink)">Line ${i + 1}</span></div>
+      <div class="seg" role="group" aria-label="Plan for line ${i + 1}">${PLANS.map(pl => `<button type="button" aria-pressed="${pl.id === p}" data-i="${i}" data-p="${pl.id}">${pl.name}</button>`).join('')}</div>
+      <button class="rm" aria-label="Remove line ${i + 1}" data-rm="${i}" ${lines.length === 1 ? 'disabled' : ''}>✕</button>
+    </div>`).join('');
+  const disc = lines.length >= 3 ? 5 : 0;
+  const sum = lines.reduce((a, p) => a + PLANS.find(x => x.id === p).price - disc, 0);
+  $('#total').innerHTML = `$${sum}<small>/mo</small>`;
+  $('#savenote').textContent = disc ? `Saving $${disc * lines.length}/mo with ${lines.length} lines` : '3 or more lines: $5 off every line';
+  $('#add').disabled = lines.length >= 5;
+  drawMap(animateIndex);
+}
+$('#rows').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.rm) { lines.splice(+b.dataset.rm, 1); render(-1); return; }
+  lines[+b.dataset.i] = b.dataset.p; render(+b.dataset.i);
+});
+$('#add').addEventListener('click', () => { if (lines.length < 5) { lines.push('local'); render(lines.length - 1); } });
+
+const ZIPS = { '78701': ['AUSTIN TX', '5G ULTRA', 'STRONG', 'strong'], '59330': ['GLENDIVE MT', '4G LTE', 'PARTIAL', 'partial'], '99950': ['KETCHIKAN AK', '4G LTE', 'LIMITED', 'limited'] };
+const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+function flaps(text) { return [...text].map(c => c === ' ' ? '<span class="flap">&nbsp;</span>' : `<span class="flap ${motionOK ? 'go-anim' : ''}" data-c="${c}">${motionOK ? CH[Math.floor(Math.random() * CH.length)] : c}</span>`).join(''); }
+function showZip(z) {
+  const r = ZIPS[z] || (() => { const n = +z[4]; return n > 6 ? ['YOUR AREA', '4G LTE', 'PARTIAL', 'partial'] : ['YOUR AREA', '5G', 'STRONG', 'strong']; })();
+  const st = r[3] === 'strong' ? 'ON TIME' : r[3] === 'partial' ? 'CHECK MAP' : 'LIMITED';
+  $('#btbody').innerHTML = `<tr><td>${flaps(z)}</td><td>${flaps(r[0])}</td><td>${flaps(r[1])}</td><td>${flaps(r[2])}</td><td class="st-${r[3]}">${flaps(st)}</td></tr>`;
+  if (motionOK) document.querySelectorAll('#btbody .flap[data-c]').forEach((el, i) => setTimeout(() => { el.textContent = el.dataset.c; }, 120 + i * 18));
+}
+$('#zipform').addEventListener('submit', e => { e.preventDefault(); const z = $('#zip').value.trim(); if (/^\d{5}$/.test(z)) showZip(z); else $('#zip').focus(); });
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { $('#zip').value = c.dataset.zip; showZip(c.dataset.zip); }));
+
+new IntersectionObserver(([en], o) => { if (en.isIntersecting) { $('#track').classList.add('on'); o.disconnect(); } }, { threshold: .4 }).observe($('#track'));
+
+const q = new URLSearchParams(location.search).get('theme');
+const setTheme = t => { document.documentElement.dataset.theme = t; $('#theme').setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); drawMap(-1); };
+$('#theme').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+document.documentElement.dataset.theme = q || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+render(motionOK ? 0 : -1);
+</script>
+</body>
+</html>

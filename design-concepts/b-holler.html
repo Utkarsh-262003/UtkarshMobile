@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B · Holler: loud poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Grain · structure: type-specimen (poster) · tone: playful-brutalist
+ * knobs: rule-weight=heavy slab, accent=single element (sticker), spine=left-flush, density=packed, type=high-contrast pairing, entry=full-bleed
+ * critique: P4 H5 S4 R3→4 (cut a second sticker)
+ */
+:root {
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --volt: #DCFA3C; --paper: #F4F3EA; --paper-2: #E9E8DC; --ink: #15150F; --ink-2: #56564B; --blue: #2B43F0; --on-blue: #F4F3EA;
+  --hero-bg: var(--volt); --hero-ink: var(--ink); --focus: #2B43F0;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper: #11110D; --paper-2: #1B1B16; --ink: #F1F0E4; --ink-2: #A9A99A; --hero-bg: #11110D; --hero-ink: var(--volt); --blue: #4B5FFF; --focus: #DCFA3C;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--font-body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--s5); }
+
+/* header lives on the volt */
+.hero { background: var(--hero-bg); color: var(--hero-ink); position: relative; overflow: hidden; border-bottom: 6px solid var(--ink); }
+[data-theme="dark"] .hero { border-bottom-color: var(--volt); }
+.notice { font: 800 12px/1 var(--font-body); text-transform: uppercase; letter-spacing: .1em; border-bottom: 2px solid currentColor; }
+.notice .wrap { display: flex; justify-content: space-between; padding-block: var(--s3); gap: var(--s4); }
+.notice nav { display: flex; gap: var(--s5); }
+.notice a { text-decoration: none; }
+.notice a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.bar { display: flex; align-items: center; gap: var(--s6); padding-block: var(--s4); }
+.logo { font: 900 40px/1 var(--font-display); text-transform: uppercase; letter-spacing: -.01em; text-decoration: none; display: flex; align-items: center; gap: var(--s2); }
+.logo svg { transform: translateY(-2px); }
+.nav { display: flex; gap: var(--s5); font-weight: 800; }
+.nav a { text-decoration: none; }
+.nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.right { margin-left: auto; display: flex; gap: var(--s3); align-items: center; }
+.pill { height: 44px; padding: 0 var(--s5); display: inline-flex; align-items: center; gap: var(--s2); border-radius: 22px; border: 2px solid currentColor; background: transparent; font-weight: 800; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background-color .15s, color .15s; }
+.pill:hover { background: var(--hero-ink); color: var(--hero-bg); }
+.pill:active { transform: translateY(2px); }
+.pill.solid { background: var(--hero-ink); color: var(--hero-bg); }
+.pill.solid:hover { background: transparent; color: var(--hero-ink); }
+.round { width: 44px; padding: 0; justify-content: center; }
+
+.poster { position: relative; padding-block: var(--s7) var(--s8); }
+.kicker { font-weight: 800; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; margin: 0 0 var(--s4); }
+h1 { font: 900 clamp(76px, 15.5vw, 236px)/.8 var(--font-display); text-transform: uppercase; letter-spacing: -.01em; margin: 0; }
+h1 .l2 { display: block; padding-left: 9vw; }
+.under { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s7); margin-top: var(--s7); align-items: end; }
+.under p { margin: 0; font-size: 20px; font-weight: 600; max-width: 38ch; }
+.quick { display: flex; border: 3px solid currentColor; border-radius: 40px; overflow: hidden; height: 64px; background: var(--paper); color: var(--ink); }
+[data-theme="dark"] .quick { border-color: var(--volt); }
+.quick label { align-self: center; padding-left: var(--s5); font-weight: 800; white-space: nowrap; }
+.quick input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0 var(--s4); font-size: 22px; font-weight: 800; letter-spacing: .12em; }
+.quick input:focus-visible { outline: none; }
+.quick:focus-within { box-shadow: 0 0 0 4px var(--focus); }
+.quick button { border: 0; background: var(--ink); color: var(--paper); padding: 0 var(--s6); font-weight: 800; font-size: 17px; cursor: pointer; white-space: nowrap; }
+.quick button:hover { background: var(--blue); color: var(--on-blue); }
+.quick button:active { transform: translateY(1px); }
+.result { min-height: 28px; margin-top: var(--s3); font-weight: 800; }
+.result .try { font-weight: 600; }
+.result button { background: none; border: 0; padding: 0; font-weight: 800; text-decoration: underline; cursor: pointer; }
+.result button:hover { text-decoration-thickness: 3px; }
+
+.eq { position: absolute; right: var(--s5); top: 410px; width: 300px; height: 150px; }
+.eq rect { fill: currentColor; transform-box: fill-box; transform-origin: bottom; animation: bounce 1.2s ease-in-out infinite alternate; }
+@keyframes bounce { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+
+.sticker { position: absolute; right: 30%; top: 400px; width: 168px; height: 168px; color: var(--on-blue); transform: rotate(-8deg); }
+.sticker .ring { animation: spin 18s linear infinite; transform-origin: 50% 50%; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.sticker text { font: 800 12.5px var(--font-body); letter-spacing: .16em; fill: var(--on-blue); }
+
+/* marquee */
+.marquee { background: var(--ink); color: var(--volt); overflow: hidden; border-bottom: 6px solid var(--ink); }
+[data-theme="dark"] .marquee { background: var(--volt); color: #11110D; }
+.track { display: flex; width: max-content; animation: slide 32s linear infinite; }
+.marquee:hover .track, .marquee:focus-within .track { animation-play-state: paused; }
+.track span { font: 900 40px/1 var(--font-display); text-transform: uppercase; padding: var(--s4) var(--s5); white-space: nowrap; }
+.track span::after { content: "✱"; margin-left: var(--s6); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* plans */
+.plans { padding-block: var(--s9) var(--s8); }
+.plans-head { display: flex; justify-content: space-between; align-items: end; gap: var(--s5); flex-wrap: wrap; margin-bottom: var(--s7); }
+h2 { font: 900 clamp(52px, 8vw, 112px)/.85 var(--font-display); text-transform: uppercase; margin: 0; }
+.lines { display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; }
+.lines span { font-weight: 800; }
+.lines .seg { display: flex; border: 3px solid var(--ink); border-radius: 30px; overflow: hidden; }
+.lines button { width: 52px; height: 48px; border: 0; border-right: 3px solid var(--ink); background: transparent; font: 900 24px var(--font-display); cursor: pointer; }
+.lines button:last-child { border-right: 0; }
+.lines button:hover { background: var(--paper-2); }
+.lines button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.lines button:active { transform: translateY(1px); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+.ticket { position: relative; border: 3px solid var(--ink); border-radius: 14px; background: var(--paper); display: flex; flex-direction: column; transition: transform .18s cubic-bezier(.3,.7,.4,1); }
+.ticket:hover { transform: translateY(-6px) rotate(-.6deg); }
+.ticket .top { padding: var(--s5); border-bottom: 3px dashed var(--ink); position: relative; }
+.ticket .top::before, .ticket .top::after { content: ""; position: absolute; bottom: -14px; width: 24px; height: 24px; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink); }
+.ticket .top::before { left: -15px; clip-path: inset(0 0 0 50%); }
+.ticket .top::after { right: -15px; clip-path: inset(0 50% 0 0); }
+.ticket .name { font: 900 34px/1 var(--font-display); text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+.meter { display: flex; gap: 3px; align-items: end; height: 22px; }
+.meter i { width: 6px; background: var(--ink); opacity: .18; border-radius: 1px; }
+.meter i.on { opacity: 1; }
+.ticket .price { font: 900 104px/.8 var(--font-display); margin: var(--s5) 0 var(--s2); display: flex; align-items: start; }
+.ticket .price sup { font-size: 36px; line-height: 1; margin-right: 2px; }
+.ticket .price small { font: 800 15px var(--font-body); align-self: end; margin-left: var(--s2); color: var(--ink-2); }
+.ticket .per { font-size: 14px; color: var(--ink-2); font-weight: 600; min-height: 21px; }
+.ticket ul { list-style: none; margin: 0; padding: var(--s5); display: grid; gap: var(--s2); font-size: 15px; flex: 1; }
+.ticket li { display: flex; gap: var(--s2); }
+.ticket li::before { content: "+"; font-weight: 900; }
+.ticket .cta { margin: 0 var(--s5) var(--s5); height: 52px; border-radius: 26px; border: 3px solid var(--ink); background: transparent; font-weight: 800; cursor: pointer; }
+.ticket .cta:hover { background: var(--ink); color: var(--paper); }
+.ticket .cta:active { transform: translateY(2px); }
+.ticket .cta[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.ticket.pick { background: var(--volt); color: #15150F; }
+.ticket.pick .per, .ticket.pick .price small { color: #3D3D33; }
+.ticket.pick, .ticket.pick .top, .ticket.pick .cta { border-color: #15150F; }
+.ticket.pick .meter i { background: #15150F; }
+.ticket.pick .cta { color: #15150F; }
+.ticket.pick .cta:hover, .ticket.pick .cta[aria-pressed="true"] { background: #15150F; color: var(--volt); }
+.badge { position: absolute; top: -16px; right: 16px; background: var(--blue); color: var(--on-blue); font-weight: 800; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 12px; border-radius: 14px; transform: rotate(3deg); }
+.fine { margin-top: var(--s5); font-size: 13px; color: var(--ink-2); }
+
+/* shortcuts */
+.shortcuts { border-top: 6px solid var(--ink); }
+.shortcuts a { display: flex; justify-content: space-between; align-items: center; padding: var(--s5) 0; border-bottom: 3px solid var(--ink); text-decoration: none; font: 900 clamp(40px, 6vw, 72px)/1 var(--font-display); text-transform: uppercase; }
+.shortcuts a span { font: 600 16px var(--font-body); text-transform: none; color: var(--ink-2); max-width: 30ch; text-align: right; }
+.shortcuts a:hover { color: var(--blue); }
+.shortcuts a:active { transform: translateY(1px); }
+.ask { position: fixed; right: var(--s5); bottom: var(--s5); height: 56px; padding: 0 var(--s5); border-radius: 28px; background: var(--blue); color: var(--on-blue); border: 3px solid var(--ink); font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: var(--s2); box-shadow: 4px 4px 0 var(--ink); }
+.ask { opacity: 0; pointer-events: none; transition: opacity .2s, transform .15s, box-shadow .15s; }
+.ask.show { opacity: 1; pointer-events: auto; }
+.ask:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.ask:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+footer { padding-block: var(--s7) var(--s9); font-size: 13px; color: var(--ink-2); }
+
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s6); } .eq { display: none; } .sticker { right: var(--s5); } }
+@media (max-width: 860px) { .nav { display: none; } .under { grid-template-columns: minmax(0, 1fr); } .sticker { width: 120px; height: 120px; right: var(--s4); bottom: auto; top: 150px; } .eq { display: none; } }
+@media (max-width: 560px) {
+  .wrap { padding: 0 var(--s4); }
+  .notice nav, .signin { display: none; }
+  .logo { font-size: 32px; }
+  h1 .l2 { padding-left: 0; }
+  .sticker { top: 300px; right: var(--s3); width: 92px; height: 92px; }
+  .bar { gap: var(--s3); }
+  .right { gap: var(--s2); }
+  .pill { padding: 0 var(--s4); }
+  .pill.round { padding: 0; width: 44px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .quick { height: 56px; }
+  .quick label { display: none; }
+  .quick button { padding: 0 var(--s4); }
+  .shortcuts a { flex-direction: column; align-items: flex-start; gap: var(--s2); }
+  .shortcuts a span { text-align: left; }
+  .lines button { width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eq rect, .sticker .ring, .track { animation: none; }
+  .ticket:hover { transform: none; }
+  .ticket { transition: none; }
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="notice"><div class="wrap"><span>Concept preview · every price here is sample data</span><nav><a href="#">Refill</a><a href="#">Activate</a><a href="#">Stores</a><a href="#">Agents</a></nav></div></div>
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#" aria-label="Holler home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="12" width="5" height="12" rx="1" fill="currentColor"/><rect x="10" y="6" width="5" height="18" rx="1" fill="currentColor"/><rect x="18" y="2" width="5" height="22" rx="1" fill="currentColor"/><path d="M2 28h24" stroke="currentColor" stroke-width="3"/></svg>Holler</a>
+      <nav class="nav" aria-label="Main"><a href="#">Plans</a><a href="#">Coverage</a><a href="#">Bring your phone</a><a href="#">Phones</a><a href="#">Lifeline</a><a href="#">Help</a></nav>
+      <div class="right">
+        <button class="pill round" id="theme" aria-label="Switch to dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+        <a class="pill signin" href="#">Sign in</a>
+        <a class="pill solid" href="#">Cart 0</a>
+      </div>
+    </div>
+    <div class="poster">
+      <svg class="eq" viewBox="0 0 280 140" aria-hidden="true" id="eq"></svg>
+      <p class="kicker">Prepaid 5G · No contract · No credit check</p>
+      <h1>Talk is cheap.<span class="l2">So's the plan.</span></h1>
+      <div class="under">
+        <p>Unlimited talk and text on every plan. Bring your phone, keep your number, and turn on an eSIM before your coffee's cold.</p>
+        <div>
+          <form class="quick" id="zipf"><label for="zip">Got signal?</label><input id="zip" inputmode="numeric" maxlength="5" placeholder="ZIP code" autocomplete="postal-code"><button type="submit">Check it</button></form>
+          <div class="result" id="res" aria-live="polite"><span class="try">No ZIP handy? <button type="button" data-z="78701">Use test value 78701</button></span></div>
+        </div>
+      </div>
+      <svg class="sticker" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="98" fill="var(--blue)" stroke="var(--ink)" stroke-width="4"/>
+        <g class="ring"><path id="circ" d="M100 100 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0" fill="none"/><text><textPath href="#circ">NO CONTRACT ✱ NO CREDIT CHECK ✱ KEEP YOUR NUMBER ✱ </textPath></text></g>
+        <text x="100" y="96" text-anchor="middle" style="font:900 38px var(--font-display);letter-spacing:0">$15</text>
+        <text x="100" y="122" text-anchor="middle" style="font:800 11px var(--font-body)">PLANS FROM</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" tabindex="0" aria-label="Included on every plan"><div class="track">
+  <span>Unlimited talk &amp; text on every plan</span><span>5G where available</span><span>eSIM in minutes</span><span>Keep your number</span><span>Wi-Fi calling</span>
+  <span aria-hidden="true">Unlimited talk &amp; text on every plan</span><span aria-hidden="true">5G where available</span><span aria-hidden="true">eSIM in minutes</span><span aria-hidden="true">Keep your number</span><span aria-hidden="true">Wi-Fi calling</span>
+</div></div>
+
+<main>
+<section class="plans"><div class="wrap">
+  <div class="plans-head">
+    <h2>Pick your<br>volume.</h2>
+    <div class="lines"><span>Lines</span><div class="seg" role="group" aria-label="Number of lines" id="lines"></div><span id="save" style="font-weight:600;color:var(--ink-2)"></span></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="fine">Sample prices per line, per month. 3+ lines take $5 off every line. Taxes and fees shown at checkout.</p>
+</div></section>
+
+<section class="wrap shortcuts" aria-label="Shortcuts">
+  <a href="#">Refill <span>Top up any number. No sign-in, just the phone number.</span></a>
+  <a href="#">Activate <span>SIM card or eSIM, about five minutes start to finish.</span></a>
+  <a href="#">Bring your phone <span>Dial *#06#, paste the IMEI, get an answer.</span></a>
+</section>
+</main>
+<footer class="wrap">Holler is a placeholder name for this concept. Plans, prices and coverage are sample data.</footer>
+<button class="ask" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask Holler</button>
+
+<script>
+const $ = s => document.querySelector(s);
+const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PLANS = [
+  { n: 'Whisper', p: 15, lvl: 1, items: ['5 GB high-speed data', 'Unlimited talk & text', 'Wi-Fi calling'] },
+  { n: 'Talk', p: 25, lvl: 2, items: ['15 GB high-speed data', '5 GB hotspot', 'Unlimited talk & text', 'Visual voicemail'] },
+  { n: 'Shout', p: 35, lvl: 3, pick: true, items: ['40 GB high-speed data', '15 GB hotspot', 'Texting to 200+ countries', 'Visual voicemail'] },
+  { n: 'Holler', p: 50, lvl: 4, items: ['Unlimited data, priority', '30 GB hotspot', 'Calls to Mexico & Canada', 'Everything in Shout'] },
+];
+let lines = 1, chosen = 'Shout';
+function render() {
+  $('#lines').innerHTML = [1,2,3,4,5].map(n => `<button type="button" aria-pressed="${n === lines}" data-n="${n}">${n}</button>`).join('');
+  const d = lines >= 3 ? 5 : 0;
+  $('#save').textContent = d ? `−$${d} on every line` : '';
+  $('#grid').innerHTML = PLANS.map(pl => {
+    const each = pl.p - d;
+    return `<article class="ticket ${pl.pick ? 'pick' : ''}">
+      ${pl.pick ? '<span class="badge">Our pick</span>' : ''}
+      <div class="top">
+        <div class="name">${pl.n}<span class="meter" aria-label="Data level ${pl.lvl} of 4">${[1,2,3,4].map(i => `<i class="${i <= pl.lvl ? 'on' : ''}" style="height:${6 + i * 4}px"></i>`).join('')}</span></div>
+        <div class="price"><sup>$</sup>${each}<small>/line</small></div>
+        <div class="per">${lines > 1 ? `$${each * lines}/mo for ${lines} lines` : 'per month'}</div>
+      </div>
+      <ul>${pl.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      <button class="cta" type="button" aria-pressed="${chosen === pl.n}" data-plan="${pl.n}">${chosen === pl.n ? 'Selected ✓' : 'Choose ' + pl.n}</button>
+    </article>`;
+  }).join('');
+}
+$('#lines').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { lines = +b.dataset.n; render(); } });
+$('#grid').addEventListener('click', e => { const b = e.target.closest('[data-plan]'); if (b) { chosen = b.dataset.plan; render(); } });
+render();
+
+const Z = { '78701': 'Loud and clear: 5G Ultra in 78701 (sample).', '59330': '4G LTE in 59330, 5G nearby (sample).', '99950': 'Limited signal in 99950. Check the map (sample).' };
+function check(z) { $('#res').textContent = Z[z] || (/^\d{5}$/.test(z) ? `5G available in ${z} (sample).` : 'Five digits, please.'); }
+$('#zipf').addEventListener('submit', e => { e.preventDefault(); check($('#zip').value.trim()); });
+$('#res').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('#zip').value = b.dataset.z; check(b.dataset.z); } });
+
+$('#eq').innerHTML = Array.from({ length: 14 }, (_, i) => { const h = 40 + ((i * 37) % 100); return `<rect x="${i * 20}" y="${140 - h}" width="12" height="${h}" rx="2" style="animation-delay:${-(i * 0.17).toFixed(2)}s;animation-duration:${(0.8 + (i % 5) * 0.15).toFixed(2)}s"/>`; }).join('');
+
+const askBtn = $('.ask'); const onScroll = () => askBtn.classList.toggle('show', scrollY > 500); addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const q = new URLSearchParams(location.search).get('theme');
+const setTheme = t => { document.documentElement.dataset.theme = t; $('#theme').setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); };
+setTheme(q || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#theme').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+</script>
+</body>
+</html>

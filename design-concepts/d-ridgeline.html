@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept D · Ridgeline: night survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Grain · structure: full-bleed map → bento · tone: technical (survey instrument)
+ * knobs: rule-weight=1px, accent=single element (glacier readouts + pin), spine=left-flush, density=packed, type=grotesk+mono, entry=full-bleed
+ * critique: P4 H4 S5 R4
+ */
+:root {
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --bg: #ECEFE8; --bg-2: #E1E6DD; --line: #C2CEC4; --line-hi: #9FB3A6; --ink: #0F1F1E; --ink-2: #4A5D59; --glacier: #0A6F61; --flag: #A35F00; --panel: #F3F5F0;
+  --focus: #0A6F61;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #091317; --bg-2: #0E1B20; --line: #19323A; --line-hi: #2A525A; --ink: #E2EDE9; --ink-2: #8DA4A0; --glacier: #8CEFDC; --flag: #FFCF66; --panel: #0D191E; --focus: #8CEFDC;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--font-display); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--s5); }
+
+/* hero map */
+.hero { position: relative; min-height: 820px; overflow: hidden; border-bottom: 1px solid var(--line-hi); }
+#topo { position: absolute; inset: 0; width: 100%; height: 100%; }
+#topo path { fill: none; stroke: var(--line); stroke-width: 1; }
+#topo path.idx { stroke: var(--line-hi); stroke-width: 1.6; }
+#topo path.shimmer { animation: shimmer 7s ease-in-out infinite; }
+@keyframes shimmer { 0%, 100% { stroke: var(--line); } 50% { stroke: var(--line-hi); } }
+.scrim { position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 38%, transparent 62%); pointer-events: none; }
+.pin { transition: transform 1.2s cubic-bezier(.6,0,.2,1); }
+.pin .ring { fill: none; stroke: var(--glacier); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: ping 2.6s ease-out infinite; }
+.pin .ring:nth-of-type(2) { animation-delay: .85s; } .pin .ring:nth-of-type(3) { animation-delay: 1.7s; }
+@keyframes ping { from { transform: scale(.2); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+.pin .cross { stroke: var(--flag); stroke-width: 1.5; }
+.pin .lbl { font: 600 12px var(--font-mono); fill: var(--flag); letter-spacing: .08em; }
+
+.chrome { position: relative; z-index: 2; }
+.strip { font: 400 12px/1 var(--font-mono); color: var(--ink-2); border-bottom: 1px solid var(--line); }
+.strip .wrap { display: flex; justify-content: space-between; gap: var(--s4); padding-block: var(--s3); }
+.strip nav { display: flex; gap: var(--s5); }
+.strip a { text-decoration: none; } .strip a:hover { color: var(--ink); }
+.live { display: inline-flex; align-items: center; gap: var(--s2); }
+.live i { width: 6px; height: 6px; border-radius: 50%; background: var(--flag); }
+.bar { display: flex; align-items: center; gap: var(--s6); padding-block: var(--s4); }
+.logo { display: flex; align-items: center; gap: var(--s2); text-decoration: none; font-weight: 900; font-size: 22px; letter-spacing: -.02em; }
+.nav { display: flex; gap: var(--s5); font-weight: 600; font-size: 15px; }
+.nav a { text-decoration: none; color: var(--ink-2); } .nav a:hover { color: var(--ink); }
+.right { margin-left: auto; display: flex; gap: var(--s2); align-items: center; }
+.btn { height: 44px; padding: 0 var(--s5); display: inline-flex; align-items: center; gap: var(--s2); border-radius: 4px; border: 1px solid var(--line-hi); background: color-mix(in srgb, var(--bg) 70%, transparent); font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; white-space: nowrap; transition: border-color .15s, background-color .15s, color .15s; }
+.btn:hover { border-color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.go { background: var(--glacier); color: var(--bg); border-color: var(--glacier); font-weight: 800; }
+.btn.go:hover { background: transparent; color: var(--glacier); }
+.icon { width: 44px; padding: 0; justify-content: center; }
+
+.herobody { padding-block: var(--s9) var(--s8); max-width: 640px; }
+.eyebrow { font: 600 12px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--glacier); margin: 0 0 var(--s5); }
+h1 { font-weight: 900; font-size: clamp(46px, 6.2vw, 92px); line-height: .94; letter-spacing: -.04em; margin: 0 0 var(--s5); }
+.lede { font-size: 19px; color: var(--ink-2); max-width: 44ch; margin: 0 0 var(--s6); }
+.console { border: 1px solid var(--line-hi); background: color-mix(in srgb, var(--panel) 88%, transparent); backdrop-filter: blur(6px); border-radius: 6px; }
+.console form { display: flex; gap: var(--s2); padding: var(--s3); border-bottom: 1px solid var(--line); }
+.console input { flex: 1; min-width: 0; height: 48px; padding: 0 var(--s4); border: 1px solid var(--line); background: var(--bg); border-radius: 4px; font: 600 20px var(--font-mono); letter-spacing: .16em; }
+.console input::placeholder { letter-spacing: .04em; font-weight: 400; font-size: 16px; color: var(--ink-2); }
+.console .btn.go { height: 48px; }
+.readout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); }
+.readout div { padding: var(--s3) var(--s4); border-right: 1px solid var(--line); }
+.readout div:last-child { border-right: 0; }
+.readout dt { font: 400 10px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.readout dd { margin: var(--s1) 0 0; font: 600 15px var(--font-mono); color: var(--glacier); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tests { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; padding: var(--s3) var(--s4); border-top: 1px solid var(--line); font: 400 12px var(--font-mono); color: var(--ink-2); }
+.tests button { border: 1px dashed var(--line-hi); background: transparent; border-radius: 3px; padding: 2px var(--s2); cursor: pointer; font: 400 12px var(--font-mono); color: var(--ink); }
+.tests button:hover { border-style: solid; border-color: var(--glacier); }
+.tests button:active { transform: translateY(1px); }
+.legend { position: absolute; right: var(--s5); bottom: var(--s5); z-index: 2; display: flex; gap: var(--s5); font: 400 11px var(--font-mono); color: var(--ink-2); letter-spacing: .08em; }
+.legend span { display: flex; align-items: center; gap: var(--s2); }
+.legend i { width: 18px; height: 0; border-top: 1px solid var(--line); }
+.legend i.hi { border-top: 2px solid var(--line-hi); }
+.legend i.pt { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--flag); }
+
+/* bento */
+.bento-sec { padding-block: var(--s8) var(--s9); }
+.bento-head { display: flex; justify-content: space-between; align-items: end; gap: var(--s5); margin-bottom: var(--s6); flex-wrap: wrap; }
+h2 { font-weight: 900; font-size: clamp(32px, 4vw, 52px); letter-spacing: -.035em; line-height: 1; margin: 0; }
+.bento-head p { margin: 0; color: var(--ink-2); max-width: 46ch; }
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(180px, auto); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.tile { background: var(--panel); padding: var(--s5); display: flex; flex-direction: column; gap: var(--s3); }
+.tile h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.tile .k { font: 400 11px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.tile p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.t-plans { grid-column: 1 / 4; grid-row: span 2; }
+.t-imei { grid-column: 4 / 7; }
+.t-esim { grid-column: 4 / 5; }
+.t-refill { grid-column: 5 / 7; }
+.t-ask { grid-column: 1 / 5; }
+.t-life { grid-column: 5 / 7; }
+.stepper { display: flex; align-items: center; gap: var(--s3); }
+.stepper button { width: 40px; height: 40px; border-radius: 4px; border: 1px solid var(--line-hi); background: transparent; cursor: pointer; font-size: 20px; }
+.stepper button:hover { border-color: var(--ink); } .stepper button:active { transform: translateY(1px); } .stepper button:disabled { opacity: .3; cursor: not-allowed; }
+.stepper output { font: 600 28px var(--font-mono); min-width: 2ch; text-align: center; }
+.planlist { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.planlist button { display: grid; grid-template-columns: 1fr auto auto; gap: var(--s4); align-items: center; padding: var(--s3) var(--s4); border: 0; background: var(--bg); text-align: left; cursor: pointer; }
+.planlist button:hover { background: var(--bg-2); }
+.planlist button[aria-pressed="true"] { box-shadow: inset 3px 0 0 var(--glacier); background: var(--bg-2); }
+.planlist button:active { transform: translateY(1px); }
+.planlist b { font-weight: 800; }
+.planlist .gb { font: 400 13px var(--font-mono); color: var(--ink-2); }
+.planlist .pp { font: 600 16px var(--font-mono); }
+.sum { margin-top: auto; display: flex; justify-content: space-between; align-items: end; gap: var(--s4); flex-wrap: wrap; }
+.sum .big { font: 600 48px/1 var(--font-mono); letter-spacing: -.04em; color: var(--glacier); }
+.sum .big small { font-size: 15px; color: var(--ink-2); letter-spacing: 0; }
+.inrow { display: flex; gap: var(--s2); }
+.inrow input { flex: 1; min-width: 0; height: 44px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); padding: 0 var(--s3); font: 400 15px var(--font-mono); }
+.res { font: 600 14px var(--font-mono); color: var(--glacier); min-height: 22px; }
+.amounts { display: flex; gap: var(--s2); }
+.amounts button { flex: 1; height: 40px; border: 1px solid var(--line-hi); background: transparent; border-radius: 4px; cursor: pointer; font: 600 14px var(--font-mono); }
+.amounts button[aria-pressed="true"] { border-color: var(--glacier); color: var(--glacier); }
+.amounts button:hover { border-color: var(--ink); } .amounts button:active { transform: translateY(1px); }
+.qr { width: 100%; max-width: 120px; aspect-ratio: 1; color: var(--ink); }
+.chatline { font-size: 14px; padding: var(--s2) var(--s3); border-left: 2px solid var(--line-hi); }
+.chatline.bot { border-left-color: var(--glacier); }
+.textlink { font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.textlink:hover { color: var(--glacier); }
+.fineprint { margin-top: var(--s4); font: 400 12px var(--font-mono); color: var(--ink-2); }
+
+@media (max-width: 1000px) {
+  .nav { display: none; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .t-plans, .t-imei, .t-ask { grid-column: 1 / -1; grid-row: auto; }
+  .t-esim, .t-refill, .t-life { grid-column: auto; }
+  .t-life { grid-column: 1 / -1; }
+  .scrim { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 40%, transparent) 0%, var(--bg) 70%); }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 var(--s4); }
+  .strip nav, .signin { display: none; }
+  .hero { min-height: 0; }
+  .herobody { padding-block: var(--s8) var(--s7); }
+  .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .readout div:nth-child(2) { border-right: 0; }
+  .readout dd { font-size: 13px; }
+  .readout div { padding-inline: var(--s3); }
+  .readout div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .legend { display: none; }
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .t-esim, .t-refill { grid-column: 1 / -1; }
+  .console form { flex-wrap: wrap; }
+  .console .btn.go { flex: 1; justify-content: center; }
+  .bar { gap: var(--s3); }
+  .right .btn { padding: 0 var(--s3); }
+  .right .btn.icon { padding: 0; width: 40px; }
+  .planlist button { grid-template-columns: minmax(0, 1fr) auto; }
+  .planlist .gb { grid-column: 1; grid-row: 2; }
+  .planlist .pp { grid-row: 1 / 3; grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #topo path.shimmer, .pin .ring { animation: none; }
+  .pin .sweep { display: none; }
+  .pin .ring { opacity: .5; transform: scale(.6); }
+  .pin { transition: none; }
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <svg id="topo" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g id="contours"></g>
+    <defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--glacier)" stop-opacity="0"/><stop offset="1" stop-color="var(--glacier)" stop-opacity=".28"/></linearGradient></defs>
+    <g class="pin" id="pin" transform="translate(980 400)">
+      <g class="sweep" id="sweep"><path d="M0 0 L140 0 A140 140 0 0 0 99 -99 Z" fill="url(#sw)"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/></g>
+      <circle class="ring" r="140"/><circle class="ring" r="140"/><circle class="ring" r="140"/>
+      <path class="cross" d="M-22 0h14M8 0h14M0 -22v14M0 8v14"/>
+      <circle r="4" fill="var(--flag)"/>
+      <text class="lbl" x="18" y="-14" id="pinlbl">78701</text>
+    </g>
+  </svg>
+  <div class="scrim"></div>
+  <div class="chrome">
+    <div class="strip"><div class="wrap"><span class="live"><i></i>Concept preview · coverage &amp; prices are sample data</span><nav><a href="#">Refill</a><a href="#">Activate</a><a href="#">Stores</a><a href="#">Agents</a></nav></div></div>
+    <div class="wrap">
+      <div class="bar">
+        <a class="logo" href="#" aria-label="Ridgeline home"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M1 20 L10 6 L15 13 L20 4 L29 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="4" r="3" fill="var(--flag)"/></svg>Ridgeline</a>
+        <nav class="nav" aria-label="Main"><a href="#">Plans</a><a href="#">Coverage</a><a href="#">Bring your phone</a><a href="#">Phones</a><a href="#">Lifeline</a><a href="#">Help</a></nav>
+        <div class="right">
+          <button class="btn icon" id="theme" aria-label="Switch to light theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+          <a class="btn signin" href="#">Sign in</a>
+          <a class="btn" href="#">Cart · 0</a>
+        </div>
+      </div>
+      <div class="herobody">
+        <p class="eyebrow">Prepaid 5G · No contract · Keep your number</p>
+        <h1>Know your signal before you switch.</h1>
+        <p class="lede">Drop a pin on your ZIP and read the network the way a surveyor would: band, indoor strength and what to expect at home.</p>
+        <div class="console">
+          <form id="zf"><input id="zip" inputmode="numeric" maxlength="5" placeholder="ZIP code" aria-label="ZIP code" autocomplete="postal-code"><button class="btn go" type="submit">Locate ↗</button></form>
+          <dl class="readout" aria-live="polite">
+            <div><dt>Position</dt><dd id="r-pos">30.27N 97.74W</dd></div>
+            <div><dt>Network</dt><dd id="r-net">5G Ultra</dd></div>
+            <div><dt>Indoor</dt><dd id="r-in">Strong</dd></div>
+            <div><dt>Area</dt><dd id="r-area">Austin, TX</dd></div>
+          </dl>
+          <div class="tests">Use test value: <button data-z="78701">78701</button><button data-z="59330">59330</button><button data-z="99950">99950</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="legend" aria-hidden="true"><span><i></i>Signal contour</span><span><i class="hi"></i>Every 5th band</span><span><i class="pt"></i>Your pin</span></div>
+</section>
+
+<main class="bento-sec"><div class="wrap">
+  <div class="bento-head"><h2>Everything after the pin.</h2><p>Plans, phone check, activation and refills on one board. Every tile works without signing in.</p></div>
+  <div class="bento">
+    <section class="tile t-plans" aria-label="Plans">
+      <span class="k">01 · Plans</span><h3>Pick lines, then a plan</h3>
+      <div class="stepper"><button id="minus" aria-label="Fewer lines">−</button><output id="lc">2</output><button id="plus" aria-label="More lines">+</button><span class="mono" style="font-size:13px;color:var(--ink-2)">lines · 3+ save $5 each</span></div>
+      <div class="planlist" id="pl"></div>
+      <div class="sum"><div><div class="k">Monthly, before taxes</div><div class="big" id="tot"></div></div><button class="btn go">Continue</button></div>
+    </section>
+    <section class="tile t-imei" aria-label="Phone check">
+      <span class="k">02 · Bring your phone</span><h3>Will my phone work?</h3><p>Dial *#06# to show your 15-digit IMEI.</p>
+      <form class="inrow" id="imf"><input id="imei" maxlength="15" inputmode="numeric" placeholder="IMEI" aria-label="IMEI"><button class="btn">Check</button></form>
+      <div class="res" id="imres" aria-live="polite"><button class="btn" style="height:28px;font-size:12px" id="imtest" type="button">Use test value</button></div>
+    </section>
+    <section class="tile t-esim" aria-label="Activate eSIM">
+      <span class="k">03 · Activate</span>
+      <svg class="qr" id="qr" viewBox="0 0 21 21" role="img" aria-label="Sample eSIM code"></svg>
+      <a class="textlink" href="#">Activate eSIM</a>
+    </section>
+    <section class="tile t-refill" aria-label="Refill">
+      <span class="k">04 · Refill</span><h3>Top up any number</h3>
+      <div class="inrow"><input placeholder="(555) 010-0123" aria-label="Phone number" id="ph"></div>
+      <div class="amounts" id="amt"><button aria-pressed="false">$20</button><button aria-pressed="true">$30</button><button aria-pressed="false">$40</button></div>
+      <button class="btn go" id="pay" style="justify-content:center">Pay $30</button>
+    </section>
+    <section class="tile t-ask" aria-label="Assistant">
+      <span class="k">05 · Assistant</span><h3>Ask Ridgeline</h3>
+      <div class="chatline">Does it work in the mountains?</div>
+      <div class="chatline bot">Coverage is strongest along highways and in towns; high valleys can drop to LTE. Drop a pin above to check a ZIP.</div>
+      <form class="inrow" id="askf"><input placeholder="Ask about plans, coverage, refills…" aria-label="Question"><button class="btn">Send</button></form>
+    </section>
+    <section class="tile t-life" aria-label="Lifeline">
+      <span class="k">06 · Lifeline</span><h3>Help with your bill</h3><p>If your household gets SNAP, Medicaid or SSI, Lifeline may take up to $9.25 off each month.</p>
+      <a class="textlink" href="#">Check eligibility →</a>
+    </section>
+  </div>
+  <p class="fineprint">Ridgeline is a placeholder name for this concept. Plans, prices and coverage readings are sample data.</p>
+</div></main>
+
+<script>
+const $ = s => document.querySelector(s);
+const motionOK = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!motionOK) document.getElementById('sweep').remove();
+
+// contour field: marching squares over a sum of gaussian "signal peaks"
+(function topo() {
+  const W = 1440, H = 820, C = 10, nx = W / C + 1, ny = Math.ceil(H / C) + 1;
+  const peaks = [[980, 400, 1, 210], [1240, 180, .8, 170], [760, 690, .7, 190], [1330, 640, .6, 140], [520, 160, .45, 220], [1100, 760, .5, 120]];
+  const f = new Float32Array(nx * ny);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const x = i * C, y = j * C; let v = 0;
+    for (const [px, py, a, s] of peaks) { const dx = x - px, dy = y - py; v += a * Math.exp(-(dx * dx + dy * dy) / (2 * s * s)); }
+    v += .06 * Math.sin(x / 70 + y / 110) + .04 * Math.cos(y / 45 - x / 90);
+    f[j * nx + i] = v;
+  }
+  const T = { 1: [[3, 2]], 2: [[2, 1]], 3: [[3, 1]], 4: [[0, 1]], 5: [[3, 0], [2, 1]], 6: [[0, 2]], 7: [[3, 0]], 8: [[3, 0]], 9: [[0, 2]], 10: [[0, 1], [3, 2]], 11: [[0, 1]], 12: [[3, 1]], 13: [[2, 1]], 14: [[3, 2]] };
+  let out = '';
+  const levels = 24;
+  for (let L = 1; L <= levels; L++) {
+    const lv = -0.08 + L * 0.055; let d = '';
+    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+      const a = f[j * nx + i], b = f[j * nx + i + 1], c = f[(j + 1) * nx + i + 1], e = f[(j + 1) * nx + i];
+      const k = (a > lv) << 3 | (b > lv) << 2 | (c > lv) << 1 | (e > lv); if (!k || k === 15) continue;
+      const x = i * C, y = j * C, t = (p, q) => (lv - p) / (q - p);
+      const P = [[x + C * t(a, b), y], [x + C, y + C * t(b, c)], [x + C * t(e, c), y + C], [x, y + C * t(a, e)]];
+      for (const [s, u] of T[k]) d += `M${P[s][0].toFixed(1)} ${P[s][1].toFixed(1)}L${P[u][0].toFixed(1)} ${P[u][1].toFixed(1)}`;
+    }
+    if (d) out += `<path class="${L % 5 === 0 ? 'idx' : ''} ${motionOK ? 'shimmer' : ''}" style="animation-delay:${(-L * .29).toFixed(2)}s" d="${d}"/>`;
+  }
+  $('#contours').innerHTML = out;
+})();
+
+const Z = {
+  '78701': { xy: [980, 400], pos: '30.27N 97.74W', net: '5G Ultra', ind: 'Strong', area: 'Austin, TX' },
+  '59330': { xy: [1240, 190], pos: '47.11N 104.71W', net: '4G LTE', ind: 'Partial', area: 'Glendive, MT' },
+  '99950': { xy: [1330, 660], pos: '55.34N 131.65W', net: '4G LTE', ind: 'Limited', area: 'Ketchikan, AK' },
+};
+function locate(z) {
+  let r = Z[z];
+  if (!r) { if (!/^\d{5}$/.test(z)) { $('#r-area').textContent = 'Enter 5 digits'; return; } const h = [...z].reduce((a, c) => a * 31 + +c, 7); r = { xy: [820 + h % 520, 160 + (h >> 3) % 560], pos: '—', net: h % 3 ? '5G' : '4G LTE', ind: h % 3 ? 'Good' : 'Partial', area: 'ZIP ' + z }; }
+  $('#pin').style.transform = `translate(${r.xy[0]}px, ${r.xy[1]}px)`;
+  $('#pinlbl').textContent = z;
+  $('#r-pos').textContent = r.pos; $('#r-net').textContent = r.net; $('#r-in').textContent = r.ind; $('#r-area').textContent = r.area;
+}
+$('#zf').addEventListener('submit', e => { e.preventDefault(); locate($('#zip').value.trim()); });
+document.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => { $('#zip').value = b.dataset.z; locate(b.dataset.z); }));
+$('#pin').style.transform = 'translate(980px, 400px)'; $('#pin').removeAttribute('transform');
+
+const PLANS = [['Trail', '5 GB', 15], ['Summit', '20 GB', 25], ['Ridge', '50 GB', 35], ['Range', 'Unlimited', 50]];
+let lines = 2, pick = 1;
+function plans() {
+  const d = lines >= 3 ? 5 : 0;
+  $('#lc').textContent = lines; $('#minus').disabled = lines <= 1; $('#plus').disabled = lines >= 5;
+  $('#pl').innerHTML = PLANS.map(([n, g, p], i) => `<button aria-pressed="${i === pick}" data-i="${i}"><b>${n}</b><span class="gb">${g}</span><span class="pp">$${p - d}/line</span></button>`).join('');
+  $('#tot').innerHTML = `$${(PLANS[pick][2] - d) * lines}<small> /mo</small>`;
+}
+$('#pl').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pick = +b.dataset.i; plans(); } });
+$('#minus').addEventListener('click', () => { lines--; plans(); }); $('#plus').addEventListener('click', () => { lines++; plans(); });
+plans();
+
+const imeiRes = v => $('#imres').textContent = /^\d{15}$/.test(v) ? '✓ Compatible · 5G · VoLTE · eSIM (sample)' : 'IMEI must be 15 digits';
+$('#imf').addEventListener('submit', e => { e.preventDefault(); imeiRes($('#imei').value.trim()); });
+$('#imtest').addEventListener('click', () => { $('#imei').value = '356938035643809'; imeiRes('356938035643809'); });
+$('#amt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#amt').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#pay').textContent = 'Pay ' + b.textContent; });
+$('#askf').addEventListener('submit', e => e.preventDefault());
+
+// deterministic sample "eSIM code" pattern
+(function qr() { let s = ''; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="currentColor"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="var(--panel)"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="currentColor"/>`;
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue; if (rnd() > .52) s += `<rect x="${x}" y="${y}" width="1" height="1" fill="currentColor"/>`; }
+  $('#qr').innerHTML = finder(0, 0) + finder(14, 0) + finder(0, 14) + s; })();
+
+const q = new URLSearchParams(location.search).get('theme');
+const setTheme = t => { document.documentElement.dataset.theme = t; $('#theme').setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); };
+setTheme(q || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+$('#theme').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+</script>
+</body>
+</html>

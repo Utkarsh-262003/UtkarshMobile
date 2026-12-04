@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept C · Sable: quiet luxury</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Grain · structure: long-document · tone: luxury/austere
+ * knobs: rule-weight=hairline, accent=margin-only (numerals, active marks), spine=numeral-anchored, density=airy, type=high-contrast serif+grotesk+mono, entry=masthead
+ * critique: P5 H4 S4 R5
+ */
+:root {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --bone: #EEEAE2; --bone-2: #E4DED2; --ink: #1C1915; --stone: #6B6459; --rule: #CEC6B7; --wine: #7B2432; --focus: #7B2432;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 120px;
+  color-scheme: light;
+}
+[data-theme="dark"] { --bone: #13110E; --bone-2: #1B1915; --ink: #ECE6DA; --stone: #A39B8E; --rule: #37322B; --wine: #D58E97; --focus: #D58E97; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--bone); color: var(--ink); font: 400 16px/1.65 var(--font-body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 1.5px solid var(--focus); outline-offset: 4px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--s6); }
+.label { font: 400 11px/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: .16em; color: var(--stone); }
+
+.strip { border-bottom: 1px solid var(--rule); }
+.strip .wrap { display: flex; justify-content: space-between; padding-block: var(--s3); gap: var(--s4); }
+.strip nav { display: flex; gap: var(--s5); }
+.strip a { text-decoration: none; }
+.strip a:hover { color: var(--ink); }
+header .wrap { display: flex; align-items: center; gap: var(--s7); padding-block: var(--s5); }
+.mark { display: flex; align-items: baseline; gap: var(--s3); text-decoration: none; }
+.mark b { font: 600 34px/1 var(--font-display); letter-spacing: .01em; }
+nav.main { display: flex; gap: var(--s6); font-size: 14px; }
+nav.main a { text-decoration: none; color: var(--stone); }
+nav.main a:hover { color: var(--ink); }
+.hdr-r { margin-left: auto; display: flex; align-items: center; gap: var(--s5); font-size: 14px; white-space: nowrap; }
+.txtbtn { background: none; border: 0; padding: var(--s1) 0; cursor: pointer; text-decoration: none; border-bottom: 1px solid transparent; }
+.txtbtn:hover { border-bottom-color: currentColor; }
+.txtbtn:active { opacity: .7; }
+.btn { display: inline-flex; align-items: center; height: 48px; padding: 0 var(--s6); background: var(--ink); color: var(--bone); border: 1px solid var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: .02em; cursor: pointer; white-space: nowrap; transition: background-color .2s, color .2s; }
+.btn:hover { background: transparent; color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+
+/* hero */
+.hero { border-top: 1px solid var(--rule); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s7); padding-block: var(--s8) var(--s9); align-items: center; }
+h1 { font: 500 clamp(56px, 8.6vw, 128px)/.92 var(--font-display); letter-spacing: -.02em; margin: var(--s5) 0 var(--s6); }
+.lede { font-size: 18px; color: var(--stone); max-width: 46ch; margin: 0 0 var(--s7); }
+.actions { display: flex; gap: var(--s6); align-items: center; flex-wrap: wrap; }
+.actions .txtbtn { font-size: 15px; border-bottom-color: var(--rule); padding-bottom: 2px; }
+.actions .txtbtn:hover { border-bottom-color: var(--ink); }
+.emblem { width: 100%; max-width: 420px; justify-self: end; aspect-ratio: 1; color: var(--ink); }
+.emblem .arc { fill: none; stroke: currentColor; stroke-width: .8; stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawarc 2.4s cubic-bezier(.6,0,.2,1) forwards, breathe 5s ease-in-out 2.6s infinite; }
+.emblem .arc:nth-of-type(2) { animation-delay: .25s, 2.85s; } .emblem .arc:nth-of-type(3) { animation-delay: .5s, 3.1s; } .emblem .arc:nth-of-type(4) { animation-delay: .75s, 3.35s; } .emblem .arc:nth-of-type(5) { animation-delay: 1s, 3.6s; }
+@keyframes drawarc { to { stroke-dashoffset: 0; } }
+@keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.emblem .orbit { transform-origin: 200px 300px; animation: orbit 14s linear infinite; }
+@keyframes orbit { from { transform: rotate(-62deg); } 50% { transform: rotate(62deg); } to { transform: rotate(-62deg); } }
+.emblem .tick { stroke: var(--rule); stroke-width: 1; }
+.emblem text { font: 400 9px var(--font-mono); letter-spacing: .14em; fill: var(--stone); }
+
+/* document sections */
+.doc { border-top: 1px solid var(--rule); }
+.doc .wrap { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s7); padding-block: var(--s8); }
+.num { font: 500 44px/1 var(--font-display); color: var(--wine); }
+.doc h2 { font: 500 clamp(36px, 4.6vw, 60px)/1 var(--font-display); letter-spacing: -.01em; margin: 0 0 var(--s4); }
+.doc .intro { color: var(--stone); max-width: 58ch; margin: 0 0 var(--s7); }
+
+.forlines { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s6); font-size: 15px; }
+.forlines .opts { display: flex; gap: var(--s1); }
+.forlines button { width: 36px; height: 36px; border: 1px solid transparent; background: none; border-radius: 50%; cursor: pointer; font-variant-numeric: tabular-nums; }
+.forlines button:hover { border-color: var(--rule); }
+.forlines button[aria-pressed="true"] { border-color: var(--ink); }
+.forlines button:active { transform: translateY(1px); }
+.carte { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.dish { border-bottom: 1px solid var(--rule); }
+.dish > button { width: 100%; display: grid; grid-template-columns: minmax(0, auto) minmax(24px, 1fr) auto; align-items: baseline; gap: var(--s4); padding: var(--s5) 0 var(--s2); background: none; border: 0; cursor: pointer; text-align: left; }
+.dish .nm { font: 500 34px/1 var(--font-display); }
+.dish .lead { border-bottom: 1px dotted var(--stone); transform: translateY(-6px); }
+.dish .pr { font: 500 34px/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+.dish .pr small { font: 400 13px var(--font-body); color: var(--stone); margin-left: var(--s1); }
+.dish .desc { display: flex; justify-content: space-between; gap: var(--s4); padding-bottom: var(--s5); font-size: 14px; color: var(--stone); flex-wrap: wrap; }
+.dish > button:hover .nm { color: var(--wine); }
+.dish.sel .nm::before { content: "—"; color: var(--wine); margin-right: var(--s3); }
+.dish .more { display: none; padding: 0 0 var(--s5); font-size: 14px; }
+.dish.open .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s6); }
+.dish .more span::before { content: "·"; margin-right: var(--s2); color: var(--wine); }
+.summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s5); padding-top: var(--s6); flex-wrap: wrap; }
+.summary .tot { font: 500 48px/1 var(--font-display); }
+.summary .tot small { font: 400 14px var(--font-body); color: var(--stone); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.tool { padding: var(--s6) var(--s6) var(--s6) 0; }
+.tool + .tool { border-left: 1px solid var(--rule); padding-left: var(--s6); padding-right: 0; }
+.tool h3 { font: 500 28px/1.1 var(--font-display); margin: 0 0 var(--s2); }
+.tool p { margin: 0 0 var(--s5); color: var(--stone); font-size: 14px; }
+.field { display: flex; align-items: end; gap: var(--s4); border-bottom: 1px solid var(--ink); }
+.field input { flex: 1; min-width: 0; border: 0; background: transparent; padding: var(--s3) 0; font: 400 22px var(--font-mono); letter-spacing: .08em; }
+.field input:focus-visible { outline: none; }
+.field:focus-within { border-bottom-color: var(--wine); box-shadow: 0 1px 0 var(--wine); }
+.field button { background: none; border: 0; padding: var(--s3) 0; cursor: pointer; font-weight: 500; white-space: nowrap; }
+.field button:hover { color: var(--wine); }
+.field button:active { transform: translateY(1px); }
+.hint { margin-top: var(--s3); font-size: 13px; color: var(--stone); }
+.hint button { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); font-size: 13px; }
+.hint button:hover { color: var(--wine); }
+.out { min-height: 52px; margin-top: var(--s4); font: 500 22px/1.25 var(--font-display); }
+
+.letter { border-top: 1px solid var(--ink); padding-top: var(--s6); max-width: 64ch; }
+.msg { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s4); padding-block: var(--s4); border-bottom: 1px solid var(--rule); }
+.msg .who { font: 400 11px/2 var(--font-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--stone); }
+.msg.them p { font: 500 22px/1.35 var(--font-display); }
+.msg p { margin: 0; }
+.ask { margin-top: var(--s5); }
+.sugg { display: flex; gap: var(--s4); flex-wrap: wrap; margin-top: var(--s3); font-size: 13px; }
+.sugg button { background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 2px 0; cursor: pointer; color: var(--stone); }
+.sugg button:hover { color: var(--ink); border-bottom-color: var(--ink); }
+footer { border-top: 1px solid var(--rule); padding-block: var(--s6) var(--s8); }
+
+@media (max-width: 960px) {
+  nav.main { display: none; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .emblem { justify-self: start; max-width: 300px; order: -1; }
+  .doc .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .tool, .tool + .tool { padding: var(--s6) 0; border-left: 0; }
+  .tool + .tool { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 var(--s4); }
+  .strip nav, .hdr-r .signin { display: none; }
+  .emblem { max-width: 160px; }
+  header .wrap { gap: var(--s4); }
+  .hdr-r { gap: var(--s4); }
+  .mark .label { display: none; }
+  .hero .wrap { padding-block: var(--s6) var(--s8); gap: var(--s5); }
+  .dish .nm, .dish .pr { font-size: 28px; }
+  .dish.open .more { grid-template-columns: minmax(0, 1fr); }
+  .msg { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .emblem .arc { animation: none; stroke-dashoffset: 0; }
+  .emblem .orbit { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="strip label"><div class="wrap"><span>Concept preview — prices and coverage are sample data</span><nav><a href="#">Refill</a><a href="#">Activate</a><a href="#">Stores</a><a href="#">Agents</a></nav></div></div>
+<header><div class="wrap">
+  <a class="mark" href="#" aria-label="Sable home"><b>Sable</b><span class="label">Wireless</span></a>
+  <nav class="main" aria-label="Main"><a href="#">Plans</a><a href="#">Coverage</a><a href="#">Bring your phone</a><a href="#">Phones</a><a href="#">Lifeline</a><a href="#">Help</a></nav>
+  <div class="hdr-r">
+    <button class="txtbtn" id="theme">Evening</button>
+    <a class="txtbtn signin" href="#">Sign in</a>
+    <a class="txtbtn" href="#">Bag (0)</a>
+  </div>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="label">Prepaid 5G · Month to month · Your number, kept</span>
+    <h1>Wireless, without the noise.</h1>
+    <p class="lede">Four plans, priced per line, with every condition written beside the price. Bring the phone you love, keep your number, and be connected in minutes.</p>
+    <div class="actions"><a class="btn" href="#carte">View the plans</a><a class="txtbtn" href="#tools">Check coverage &amp; phone</a></div>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Signal emblem">
+    <line class="tick" x1="200" y1="40" x2="200" y2="360"/><line class="tick" x1="40" y1="300" x2="360" y2="300"/>
+    <path class="arc" pathLength="1" d="M170 300 A30 30 0 0 1 230 300"/>
+    <path class="arc" pathLength="1" d="M135 300 A65 65 0 0 1 265 300"/>
+    <path class="arc" pathLength="1" d="M100 300 A100 100 0 0 1 300 300"/>
+    <path class="arc" pathLength="1" d="M65 300 A135 135 0 0 1 335 300"/>
+    <path class="arc" pathLength="1" d="M30 300 A170 170 0 0 1 370 300"/>
+    <g class="orbit"><circle cx="200" cy="130" r="5" fill="var(--wine)"/></g>
+    <circle cx="200" cy="300" r="4" fill="currentColor"/>
+    <text x="40" y="330">N 30.27°</text><text x="300" y="330">5G · LTE</text>
+  </svg>
+</div></section>
+
+<section class="doc" id="carte"><div class="wrap">
+  <div class="num">I.</div>
+  <div>
+    <h2>The plans</h2>
+    <p class="intro">Unlimited talk and text, Wi-Fi calling and 5G access are included in every plan. You only choose how much high-speed data you need. Select one to see the full detail.</p>
+    <div class="forlines"><span>Priced for</span><div class="opts" role="group" aria-label="Number of lines" id="lines"></div><span id="ltext">line</span><span class="label" id="disc"></span></div>
+    <ul class="carte" id="carteList"></ul>
+    <div class="summary">
+      <div><div class="label">Your monthly total</div><div class="tot" id="tot"></div></div>
+      <button class="btn" id="addbag">Add to bag</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="doc" id="tools"><div class="wrap">
+  <div class="num">II.</div>
+  <div>
+    <h2>Before you switch</h2>
+    <p class="intro">Two quiet checks. No account, no email address.</p>
+    <div class="pair">
+      <form class="tool" id="zf">
+        <h3>Coverage at your address</h3><p>Enter a ZIP code for a 5G and indoor estimate.</p>
+        <label class="field"><input id="zip" inputmode="numeric" maxlength="5" placeholder="ZIP code" aria-label="ZIP code"><button>Check</button></label>
+        <div class="hint">Use test value: <button type="button" data-z="78701">78701</button> · <button type="button" data-z="59330">59330</button></div>
+        <div class="out" id="zout" aria-live="polite"></div>
+      </form>
+      <form class="tool" id="if">
+        <h3>Your phone, welcome here?</h3><p>Dial *#06# to show your IMEI, then enter it.</p>
+        <label class="field"><input id="imei" inputmode="numeric" maxlength="15" placeholder="15-digit IMEI" aria-label="IMEI"><button>Check</button></label>
+        <div class="hint">Use test value: <button type="button" data-i="356938035643809">356938035643809</button></div>
+        <div class="out" id="iout" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<section class="doc"><div class="wrap">
+  <div class="num">III.</div>
+  <div>
+    <h2>Ask, and we'll answer</h2>
+    <p class="intro">An automated assistant that knows plans, coverage, refills and activation. It tells you when a person would serve you better.</p>
+    <div class="letter" id="chat">
+      <div class="msg"><span class="who">You</span><p>Can I keep my number?</p></div>
+      <div class="msg them"><span class="who">Sable</span><p>Yes. Enter your current number at checkout and we request the transfer. Keep your old line active until we confirm.</p></div>
+    </div>
+    <form class="ask" id="askf"><label class="field"><input id="q" placeholder="Ask about plans, coverage or billing" aria-label="Question" style="font:400 17px var(--font-body);letter-spacing:0"><button>Send</button></label>
+      <div class="sugg"><button type="button">Is there a contract?</button><button type="button">How does eSIM work?</button><button type="button">Do you offer Lifeline?</button></div></form>
+  </div>
+</div></section>
+</main>
+<footer class="label"><div class="wrap">Sable is a placeholder name for this concept. All plans, prices and coverage are sample data.</div></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const PLANS = [
+  { n: 'Essential', p: 20, d: '5 GB high-speed', more: ['5 GB 5G / LTE data', 'Unlimited talk & text', 'Wi-Fi calling', 'Data at 512 kbps after 5 GB'] },
+  { n: 'Classic', p: 30, d: '20 GB high-speed · 5 GB hotspot', more: ['20 GB 5G / LTE data', '5 GB hotspot', 'Visual voicemail', 'Texting to 200+ countries'] },
+  { n: 'Reserve', p: 40, d: '50 GB high-speed · 15 GB hotspot', more: ['50 GB 5G / LTE data', '15 GB hotspot', 'HD video streaming', 'Calls to Mexico & Canada'] },
+  { n: 'Unlimited', p: 55, d: 'Unlimited data · priority · 30 GB hotspot', more: ['Unlimited data, priority to 60 GB', '30 GB hotspot', 'Roaming in Mexico & Canada', 'Everything in Reserve'] },
+];
+let lines = 1, sel = 'Classic', open = 'Classic';
+function render() {
+  const disc = lines >= 3 ? 5 : 0;
+  $('#lines').innerHTML = [1,2,3,4,5].map(n => `<button type="button" aria-pressed="${n === lines}" data-n="${n}">${n}</button>`).join('');
+  $('#ltext').textContent = lines === 1 ? 'line' : 'lines';
+  $('#disc').textContent = disc ? `$${disc} less per line, from the third` : '';
+  $('#carteList').innerHTML = PLANS.map(p => `<li class="dish ${sel === p.n ? 'sel' : ''} ${open === p.n ? 'open' : ''}">
+    <button type="button" aria-expanded="${open === p.n}" data-p="${p.n}"><span class="nm">${p.n}</span><span class="lead"></span><span class="pr">$${p.p - disc}<small>per line</small></span></button>
+    <div class="desc"><span>${p.d}</span><span>${lines > 1 ? `$${(p.p - disc) * lines} for ${lines} lines` : ''}</span></div>
+    <div class="more">${p.more.map(m => `<span>${m}</span>`).join('')}</div></li>`).join('');
+  const plan = PLANS.find(p => p.n === sel);
+  $('#tot').innerHTML = `$${(plan.p - disc) * lines} <small>/ month · ${lines} × ${plan.n}, before taxes</small>`;
+}
+$('#lines').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { lines = +b.dataset.n; render(); } });
+$('#carteList').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { sel = b.dataset.p; open = open === b.dataset.p ? '' : b.dataset.p; render(); } });
+$('#addbag').addEventListener('click', e => { e.target.textContent = 'Added ✓'; setTimeout(() => e.target.textContent = 'Add to bag', 1600); });
+render();
+
+const Z = { '78701': 'Austin, Texas — 5G Ultra, strong indoors.', '59330': 'Glendive, Montana — 4G LTE, partial indoors.' };
+const zipCheck = z => $('#zout').textContent = /^\d{5}$/.test(z) ? (Z[z] || `${z} — 5G available, good indoors.`) + ' (sample)' : 'Please enter five digits.';
+const imeiCheck = v => $('#iout').textContent = /^\d{15}$/.test(v) ? 'Compatible — 5G, VoLTE and eSIM ready. (sample)' : 'An IMEI has fifteen digits.';
+$('#zf').addEventListener('submit', e => { e.preventDefault(); zipCheck($('#zip').value.trim()); });
+$('#if').addEventListener('submit', e => { e.preventDefault(); imeiCheck($('#imei').value.trim()); });
+document.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => { $('#zip').value = b.dataset.z; zipCheck(b.dataset.z); }));
+document.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { $('#imei').value = b.dataset.i; imeiCheck(b.dataset.i); }));
+
+const A = [[/contract|cancel/i, 'No contract. Plans run month to month, and you can cancel whenever you like.'], [/esim/i, 'Choose eSIM at checkout and we email a code. Scan it in Settings and you are connected in a few minutes.'], [/lifeline|discount|afford/i, 'Yes. If your household qualifies for Lifeline, we can take up to $9.25 off each month.'], [/number|port|transfer/i, 'Yes. Enter your current number at checkout and we request the transfer.']];
+function ask(q) {
+  const a = (A.find(([r]) => r.test(q)) || [, 'I can help with plans, coverage, refills and activation. For anything about your bill, a person on our team is a better fit.'])[1];
+  $('#chat').insertAdjacentHTML('beforeend', `<div class="msg"><span class="who">You</span><p></p></div><div class="msg them"><span class="who">Sable</span><p>${a}</p></div>`);
+  $('#chat').querySelectorAll('.msg:not(.them) p')[$('#chat').querySelectorAll('.msg:not(.them)').length - 1].textContent = q;
+}
+$('#askf').addEventListener('submit', e => { e.preventDefault(); const q = $('#q').value.trim(); if (q) { ask(q); $('#q').value = ''; } });
+document.querySelectorAll('.sugg button').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
+
+const q = new URLSearchParams(location.search).get('theme');
+const setTheme = t => { document.documentElement.dataset.theme = t; $('#theme').textContent = t === 'dark' ? 'Daylight' : 'Evening'; $('#theme').setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); };
+setTheme(q || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#theme').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+</script>
+</body>
+</html>
