@@ -296,10 +296,20 @@ export function StoreLocator({ initialQuery = null }: { initialQuery?: string | 
                     {near.length > 0 && (
                       <button type="button" className={s.farToggle} aria-expanded={farOpen} onClick={() => setShowFar((v) => !v)}>
                         <Icon name={farOpen ? "minus" : "plus"} size={16} />
-                        {farOpen ? "Hide" : "Show"} {far.length} {far.length === 1 ? "store" : "stores"} more than {NEAR_MILES} miles away
+                        {farOpen ? "Hide" : "Show"} {far.length} farther {far.length === 1 ? "store" : "stores"}
                       </button>
                     )}
-                    {farOpen && <ol className={s.list} start={near.length + 1}>{far.map(row)}</ol>}
+                    {farOpen && (
+                      <div className={s.group}>
+                        <p className={s.groupHead}>
+                          <span>More than {NEAR_MILES} miles away</span>
+                          <span>{far.length}</span>
+                        </p>
+                        <ol className={s.list} start={near.length + 1}>
+                          {far.map(row)}
+                        </ol>
+                      </div>
+                    )}
                   </div>
                 )}
               </>

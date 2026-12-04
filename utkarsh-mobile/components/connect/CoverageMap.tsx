@@ -25,7 +25,9 @@ export function CoverageMap({ result, onSelect }: { result: CoverageResult | nul
   return (
     <figure className={s.figure}>
       <div className={s.head}>
-        <span>Coverage map · schematic</span>
+        <span>
+          Coverage map<span className={s.wide}> · schematic</span>
+        </span>
         <span>Sample data</span>
       </div>
       <svg className={s.map} viewBox={`0 0 ${VB_W} ${VB_H}`} role="group" aria-label="Schematic coverage map with sample data. Select a city to check its ZIP code on the board.">

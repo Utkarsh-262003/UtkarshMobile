@@ -209,7 +209,7 @@ function Wizard({ onPlaced }: { onPlaced: (p: Placed) => void }) {
   };
 
   /* ---------- test values ---------- */
-  const useTestCard = (kind: string) => {
+  const fillTestCard = (kind: string) => {
     setCard((c) => ({
       number: kind === "declined" ? TEST.declinedCard : TEST.card.number,
       exp: TEST.card.exp,
@@ -219,7 +219,7 @@ function Wizard({ onPlaced }: { onPlaced: (p: Placed) => void }) {
     setErrors({});
     setDeclined(null);
   };
-  const useTestAddress = () => {
+  const fillTestAddress = () => {
     setAddress({ ...TEST.address });
     setErrors({});
   };
@@ -324,7 +324,7 @@ function Wizard({ onPlaced }: { onPlaced: (p: Placed) => void }) {
               </div>
               {!shipped.length && <p className={s.hintText}>We still need your address for the account and the tax estimate.</p>}
 
-              <TestValue prefix="Use test address" values={[{ value: "address", label: `${TEST.address.street}, ${TEST.address.city} ${TEST.address.state} ${TEST.address.zip}` }]} onUse={useTestAddress} />
+              <TestValue prefix="Use test address" values={[{ value: "address", label: `${TEST.address.street.split(",")[0]}, ${TEST.address.city}` }]} onUse={fillTestAddress} />
               <TextField label="Name for delivery" autoComplete="shipping name" value={address.name} onChange={(e) => setAddress((a) => ({ ...a, name: e.target.value }))} error={errors.addrName} />
               <TextField label="Street address" autoComplete="shipping street-address" value={address.street} onChange={(e) => setAddress((a) => ({ ...a, street: e.target.value }))} error={errors.street} />
               <div className={s.row3}>
@@ -355,7 +355,7 @@ function Wizard({ onPlaced }: { onPlaced: (p: Placed) => void }) {
                   { value: "ok", label: "4242 4242 4242 4242 · approved" },
                   { value: "declined", label: "4000 0000 0000 0002 · declined" },
                 ]}
-                onUse={useTestCard}
+                onUse={fillTestCard}
               />
               <TextField
                 label="Card number"

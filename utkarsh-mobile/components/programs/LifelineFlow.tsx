@@ -136,7 +136,7 @@ function EligibilityWizard({ onTrack }: { onTrack: (ref: string) => void }) {
   const next = () => {
     if (step === 0) {
       if (!usState) return setErrors({ usState: "Choose the state you live in." });
-      setForm((f) => ({ ...f, addrState: f.addrState || usState }));
+      setForm((f) => ({ ...f, addrState: usState }));
       return go(1);
     }
     if (step === 1) {
@@ -155,8 +155,7 @@ function EligibilityWizard({ onTrack }: { onTrack: (ref: string) => void }) {
     if (form.name.trim().split(/\s+/).length < 2) er.name = "Enter your first and last name.";
     if (!EMAIL_RE.test(form.email.trim())) er.email = "Enter an email address like name@example.com.";
     const age = ageOn(form.dob);
-    if (age === null) er.dob = "Enter your date of birth.";
-    else if (age < 18 || age > 120) er.dob = "The applicant needs to be 18 or older.";
+    if (age === null || age < 0 || age > 120) er.dob = "Enter your date of birth.";
     if (form.street.trim().length < 3) er.street = "Enter your street address.";
     if (form.city.trim().length < 2) er.city = "Enter your city.";
     if (!form.addrState) er.addrState = "Choose your state.";

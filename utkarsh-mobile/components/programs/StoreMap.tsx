@@ -19,7 +19,8 @@ export interface MapOrigin {
 
 const W = 320;
 const NICE = [0.5, 1, 2, 3, 5, 10, 15, 25, 50, 100, 250, 500, 1000, 2000, 3000];
-const CLUSTER_PX = 24;
+const CLUSTER_PX = 14;
+const MIN_GAP = 25;
 
 function fmtMi(n: number) {
   return n < 1 ? n.toFixed(2).replace(/0$/, "") : n.toLocaleString("en-US");
@@ -39,6 +40,41 @@ function cluster(points: { pin: MapPin; x: number; y: number }[]): Placed[] {
     else out.push({ x: p.x, y: p.y, members: [p.pin] });
   }
   return out;
+}
+
+/** Nudges pins apart so neighbours never overlap (they stay close to their true spot). */
+function relax(items: Placed[], H: number): Placed[] {
+  for (let iter = 0; iter < 24; iter++) {
+    let moved = false;
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i];
+        const b = items[j];
+        const gap = MIN_GAP + (a.members.length > 1 || b.members.length > 1 ? 10 : 0);
+        let dx = b.x - a.x;
+        let dy = b.y - a.y;
+        let d = Math.hypot(dx, dy);
+        if (d >= gap) continue;
+        if (d < 0.01) {
+          dx = 1;
+          dy = 0;
+          d = 1;
+        }
+        const push = (gap - d) / 2;
+        a.x -= (dx / d) * push;
+        a.y -= (dy / d) * push;
+        b.x += (dx / d) * push;
+        b.y += (dy / d) * push;
+        moved = true;
+      }
+    }
+    for (const c of items) {
+      c.x = Math.min(Math.max(c.x, 16), W - 16);
+      c.y = Math.min(Math.max(c.y, 16), H - 16);
+    }
+    if (!moved) break;
+  }
+  return items;
 }
 
 function clusterLabel(ns: number[]) {
@@ -73,11 +109,14 @@ export function StoreMap({ origin, pins, activeId, onPick, note }: { origin: Map
       return [cx + (dx / R) * RP, cy - (dy / R) * RP];
     };
     originXY = [cx, cy];
-    placed = cluster(
-      pins.map((pin) => {
-        const [x, y] = toXY(pin.store.lat, pin.store.lon);
-        return { pin, x, y };
-      }),
+    placed = relax(
+      cluster(
+        pins.map((pin) => {
+          const [x, y] = toXY(pin.store.lat, pin.store.lon);
+          return { pin, x, y };
+        }),
+      ),
+      H,
     );
     const step = RP / 2;
     const lines: number[] = [];
@@ -129,11 +168,14 @@ export function StoreMap({ origin, pins, activeId, onPick, note }: { origin: Map
     H = Math.round(Math.max(200, (maxLat - minLat) * scale + 2 * PAD_Y));
     const offY = (H - (maxLat - minLat) * scale) / 2;
     const toXY = (lat: number, lon: number): [number, number] => [PAD_X + (lon - minLon) * cosLat * scale, offY + (maxLat - lat) * scale];
-    placed = cluster(
-      pins.map((pin) => {
-        const [x, y] = toXY(pin.store.lat, pin.store.lon);
-        return { pin, x, y };
-      }),
+    placed = relax(
+      cluster(
+        pins.map((pin) => {
+          const [x, y] = toXY(pin.store.lat, pin.store.lon);
+          return { pin, x, y };
+        }),
+      ),
+      H,
     );
     // Visible extent, including the padding, for the graticule.
     minLon -= PAD_X / (cosLat * scale);

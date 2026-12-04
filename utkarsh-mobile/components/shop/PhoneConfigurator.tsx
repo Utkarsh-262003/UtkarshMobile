@@ -123,19 +123,11 @@ export function PhoneConfigurator({ phone }: { phone: Phone }) {
           <p className={s.then}>
             Then <strong>{money(monthly)}/mo</strong> for this line. The device is paid once, at checkout.
           </p>
-          {full ? (
-            <Notice
-              tone="warning"
-              title="Your cart already has 5 lines."
-              action={
-                <Button href="/cart" variant="quiet" size="sm">
-                  Go to cart
-                </Button>
-              }
-            >
-              That is the most one order can hold. Remove a line to add this phone.
+          {full && (
+            <Notice tone="warning" title="Your cart already has 5 lines.">
+              That is the most one order can hold. <Link href="/cart">Remove a line in your cart</Link> to add this phone.
             </Notice>
-          ) : null}
+          )}
           <Button size="lg" fullWidth iconEnd="arrowRight" onClick={add} disabled={full}>
             Add to cart
           </Button>

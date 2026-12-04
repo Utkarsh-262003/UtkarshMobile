@@ -295,6 +295,9 @@
   .head {
     padding: var(--s-3) var(--s-4);
   }
+  .wide {
+    display: none;
+  }
   .label,
   .gridLabels,
   .insetLabel {

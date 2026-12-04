@@ -86,7 +86,7 @@ export function PlanCompare() {
               <Button variant="secondary" size="sm" icon="plus" onClick={() => addLine(p.id)} disabled={full}>
                 Add {/^[AEIOU]/.test(p.name) ? "an" : "a"} {p.name} line
               </Button>
-              <p className={s.inCart}>{hydrated && inCart > 0 ? `${inCart} in your cart` : full ? "Cart is full" : ""}</p>
+              <p className={s.inCart}>{[hydrated && inCart > 0 ? `${inCart} in your cart` : "", full ? "cart full (5 lines)" : ""].filter(Boolean).join(" · ").replace(/^c/, "C")}</p>
             </div>
           </article>
         );

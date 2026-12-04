@@ -101,7 +101,6 @@
     0 0 0 1px var(--rule),
     0 0 0 4px var(--bg),
     0 0 0 5px transparent;
-  transition: box-shadow var(--dur) var(--ease);
 }
 
 .swatchOpt:hover .swatch {
@@ -207,4 +206,8 @@
   .swatchOpt {
     min-width: 56px;
   }
+}
+
+.summary :global(a) {
+  font-weight: 700;
 }
