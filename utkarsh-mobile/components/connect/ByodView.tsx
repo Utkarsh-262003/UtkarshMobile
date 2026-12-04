@@ -271,16 +271,13 @@ export function ByodView({ initialImei = "" }: { initialImei?: string }) {
                 ]}
               />
               {cartFull && (
-                <Notice
-                  tone="warning"
-                  title="Your cart is full"
-                  action={
-                    <Button href="/cart" size="sm" variant="secondary">
+                <Notice tone="warning" title="Your cart is full">
+                  <p>A cart holds up to 5 lines. Remove one there, then add this phone.</p>
+                  <p className={s.noticeAction}>
+                    <Button href="/cart" size="sm" variant="secondary" iconEnd="arrowRight">
                       Open cart
                     </Button>
-                  }
-                >
-                  A cart holds up to 5 lines. Remove one there, then add this phone.
+                  </p>
                 </Notice>
               )}
               <WizardNav onBack={() => setStep(1)}>

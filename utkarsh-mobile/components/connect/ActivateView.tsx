@@ -10,7 +10,7 @@ import { money } from "@/lib/pricing";
 import { activateSim, signInDemo, validIccid } from "@/lib/actions";
 import { ref, useAppState, useHydrated } from "@/lib/store";
 import { Button } from "@/components/ui/Button";
-import { ChoiceList, Segmented } from "@/components/ui/Controls";
+import { ChoiceList } from "@/components/ui/Controls";
 import { TestValue, TextField } from "@/components/ui/Field";
 import { Badge, Notice, RouteDot } from "@/components/ui/Feedback";
 import { Journey } from "@/components/ui/Journey";
@@ -409,16 +409,13 @@ export function ActivateView() {
               <div aria-live="polite" className={s.out}>
                 {device && <ImeiResult result={device} />}
                 {device && block === "incompatible" && (
-                  <Notice
-                    tone="error"
-                    title="This phone can't be activated"
-                    action={
-                      <Button href="/phones" size="sm" variant="secondary">
+                  <Notice tone="error" title="This phone can't be activated">
+                    <p>It doesn't support HD Voice (VoLTE), which calls on our network need. Every phone in our shop works.</p>
+                    <p className={s.noticeAction}>
+                      <Button href="/phones" size="sm" variant="secondary" iconEnd="arrowRight">
                         Shop phones
                       </Button>
-                    }
-                  >
-                    It doesn't support HD Voice (VoLTE), which calls on our network need. Every phone in our shop works.
+                    </p>
                   </Notice>
                 )}
                 {device && block === "locked" && (
@@ -427,13 +424,13 @@ export function ActivateView() {
                   </Notice>
                 )}
                 {device && block === "esim" && (
-                  <Notice
-                    tone="warning"
-                    title="This phone needs a SIM card"
-                    action={
+                  <Notice tone="warning" title="This phone needs a SIM card">
+                    <p>It doesn't support eSIM, so the eSIM code won't work in it. Switch to a SIM card to keep going.</p>
+                    <p className={s.noticeAction}>
                       <Button
                         size="sm"
                         variant="secondary"
+                        icon="sim"
                         onClick={() => {
                           setSim("psim");
                           go(0);
@@ -441,9 +438,7 @@ export function ActivateView() {
                       >
                         Use a SIM card
                       </Button>
-                    }
-                  >
-                    It doesn't support eSIM, so the eSIM code won't work in it. Switch to a SIM card to keep going.
+                    </p>
                   </Notice>
                 )}
                 {device && !block && device.verdict === "limited" && (
@@ -490,9 +485,9 @@ export function ActivateView() {
               }}
             >
               <StepHead ref={headRef} index={3} total={TOTAL} title="Your number" intro="Get a new local number, or bring the one you have. Transfers usually finish within an hour." />
-              <Segmented
-                label="Number"
-                hideLabel={false}
+              <ChoiceList
+                legend="Number"
+                name="activate-number"
                 value={mode}
                 onChange={(v) => {
                   setMode(v);
@@ -500,15 +495,21 @@ export function ActivateView() {
                   setSubmitError(null);
                 }}
                 options={[
-                  { value: "new", label: pending ? "Number from my order" : "A new number" },
-                  { value: "port", label: "Transfer my number", disabled: !!pending },
+                  pending
+                    ? { value: "new", title: "Use the number from my order", detail: "It was assigned when you ordered this SIM." }
+                    : { value: "new", title: "A new number", detail: "A local number, picked from your ZIP code." },
+                  {
+                    value: "port",
+                    title: "Transfer my number",
+                    detail: pending ? "Not for an order SIM: its number is already set. To bring a number, choose “Use a different SIM” at step 1." : "Bring the number you have now from another carrier.",
+                    disabled: !!pending,
+                  },
                 ]}
               />
               {mode === "new" && pending && (
                 <div className={s.keep}>
                   <p className={w.kicker}>Your number</p>
                   <p className={s.keepNumber}>{pending.number}</p>
-                  <p className={w.quietText}>This SIM comes with the number from your order. To bring a number instead, go back and choose “Use a different SIM”.</p>
                 </div>
               )}
               {mode === "new" && !pending && (

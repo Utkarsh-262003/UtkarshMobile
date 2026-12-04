@@ -401,7 +401,7 @@ export function activateSim(input: ActivateInput): { ok: true; line: AccountLine
   const pending = input.pendingLineId ? s.lines.find((l) => l.id === input.pendingLineId) : undefined;
   const number = input.port ? formatPhone(input.port.number) : pending?.number ?? newNumber(input.zip);
   const line: AccountLine = pending
-    ? { ...pending, status: input.port ? "porting" : "active", iccid: input.iccid, imei: input.imei, planId: input.planId, sim: input.sim }
+    ? { ...pending, number, status: input.port ? "porting" : "active", iccid: input.iccid ? onlyDigits(input.iccid) : undefined, imei: onlyDigits(input.imei), planId: input.planId, sim: input.sim }
     : {
         id: uid("al"),
         number,

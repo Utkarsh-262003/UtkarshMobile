@@ -226,3 +226,7 @@
     font-size: 34px;
   }
 }
+
+.noticeAction {
+  margin-top: var(--s-3);
+}

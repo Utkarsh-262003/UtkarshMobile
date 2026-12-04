@@ -131,3 +131,7 @@
 .steps strong {
   color: var(--ink);
 }
+
+.noticeAction {
+  margin-top: var(--s-3);
+}

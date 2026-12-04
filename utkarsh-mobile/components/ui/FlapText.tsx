@@ -31,11 +31,22 @@ export function FlapText({ text, delay = 0 }: { text: string; delay?: number }) 
     return () => window.clearInterval(timer);
   }, [target, delay]);
 
+  // Group characters into words so lines only break between words, never inside one.
+  const words: { start: number; text: string }[] = [];
+  let i = 0;
+  for (const w of target.split(" ")) {
+    words.push({ start: i, text: shown.slice(i, i + w.length) });
+    i += w.length + 1;
+  }
   return (
     <span className={s.flaps} aria-label={target} role="text">
-      {[...shown].map((c, i) => (
-        <span key={i} className={c === " " ? s.gap : s.flap} aria-hidden>
-          {c === " " ? " " : c}
+      {words.map((w) => (
+        <span key={w.start} className={s.word} aria-hidden>
+          {[...w.text].map((c, j) => (
+            <span key={j} className={s.flap}>
+              {c}
+            </span>
+          ))}
         </span>
       ))}
     </span>
