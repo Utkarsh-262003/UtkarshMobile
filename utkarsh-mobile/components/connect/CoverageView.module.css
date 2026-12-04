@@ -8,6 +8,11 @@
 }
 
 /* Section II: result detail */
+.placeholder {
+  min-height: 420px;
+  border-top: 1px solid var(--ink);
+}
+
 .detail {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);

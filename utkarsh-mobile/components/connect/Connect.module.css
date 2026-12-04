@@ -2,3 +2,8 @@
 .faq {
   border-top: 1px solid var(--ink);
 }
+
+/* Suspense fallback for wizards that read the query: same footprint, no step shown yet. */
+.wizardPlaceholder {
+  min-height: 760px;
+}

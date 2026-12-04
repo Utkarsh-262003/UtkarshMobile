@@ -42,7 +42,11 @@ function typeIntoBoard(root: HTMLElement | null, zip: string): boolean {
   return true;
 }
 
-export function CoverageView({ initialZip }: { initialZip?: string }) {
+/**
+ * `placeholder` is for the Suspense fallback (the first paint of a production build, before ?zip= is
+ * known): Section II stays a quiet blank instead of an empty state that would flash and then swap.
+ */
+export function CoverageView({ initialZip, placeholder = false }: { initialZip?: string; placeholder?: boolean }) {
   // Seed from the query so ?zip= paints the pin and the detail on the first render.
   const [result, setResult] = useState<CoverageResult | null>(() => (initialZip ? checkCoverage(initialZip) : null));
   const boardRef = useRef<HTMLDivElement>(null);
@@ -76,7 +80,7 @@ export function CoverageView({ initialZip }: { initialZip?: string }) {
         </div>
       </Section>
       <Section numeral="II." id="result" title="What to expect" intro="The latest ZIP on the board, in detail.">
-        <CoverageDetail result={result} onTry={lookup} />
+        {placeholder ? <div className={s.placeholder} aria-hidden /> : <CoverageDetail result={result} onTry={lookup} />}
       </Section>
     </>
   );

@@ -14,8 +14,8 @@ export default function CoveragePage() {
         title="Know your signal before you switch."
         lede="Type a ZIP code to see the network there, how strong it is outdoors and indoors, and typical download speeds. Every result here is a sample estimate."
       />
-      {/* ?zip= is read in the client; the fallback is the same view with an empty board. */}
-      <Suspense fallback={<CoverageView />}>
+      {/* ?zip= is read in the client; the fallback is the same view with an empty board and a quiet Section II. */}
+      <Suspense fallback={<CoverageView placeholder />}>
         <CoverageFromQuery />
       </Suspense>
       <Section numeral="III." id="layers" title="What the networks mean" intro="Three layers, from fastest to farthest-reaching. Your phone picks the best one it can see, on its own.">

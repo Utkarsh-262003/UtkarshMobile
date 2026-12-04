@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Disclosure, PageHeader, Section } from "@/components/ui/Layout";
-import { ByodFromQuery, ByodView } from "@/components/connect/ByodView";
+import { ByodFromQuery } from "@/components/connect/ByodView";
 import s from "@/components/connect/Connect.module.css";
 
 export const metadata: Metadata = { title: "Bring your phone" };
@@ -22,8 +22,8 @@ export default function BringYourPhonePage() {
         lede="Most unlocked phones from the last few years work on UtkarshMobile. Find the IMEI, check it here, then choose a plan for it."
       />
       <Section numeral="I." id="check" title="Three stops to check your phone">
-        {/* ?imei= is read in the client; the fallback is the same wizard at its first step. */}
-        <Suspense fallback={<ByodView />}>
+        {/* ?imei= is read in the client. The fallback keeps the space without showing a step that might swap. */}
+        <Suspense fallback={<div className={s.wizardPlaceholder} aria-hidden />}>
           <ByodFromQuery />
         </Suspense>
       </Section>
