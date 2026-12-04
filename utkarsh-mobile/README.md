@@ -47,7 +47,7 @@ Every field that could block a flow has a **"Use test value"** link. The values 
 | Lifeline reference | `LL-4821-73` |
 | Agent portal | `AG-2048`, PIN `2468` |
 
-**Reset demo** (top bar or mobile menu) clears all saved data. Add `?theme=dark` or `?theme=light` to any URL to force a theme.
+**Reset demo** (top bar or mobile menu) clears all saved data. Each email keeps its own lines and history, so signing in as someone new starts an empty account. Add `?theme=dark` or `?theme=light` to any URL to force a theme.
 
 ## Two-minute demo script
 
@@ -57,13 +57,13 @@ Every field that could block a flow has a **"Use test value"** link. The values 
 | 0:15 | Click **Evening** in the header, then back. | "Light and dark themes. The animations respect reduced-motion settings." |
 | 0:20 | Scroll to **II**, click the test ZIPs `78701`, then `99950`. | "Coverage reads like a departures board: network, indoor strength and status, per ZIP." |
 | 0:30 | Under it, click **iPhone** in *Will my phone work?* | "Bring-your-own-phone check by IMEI, with plain-English answers for locked or older phones." |
-| 0:40 | Back at the top, click **Add 3 lines to cart**. In the cart, switch one line to a SIM card and turn on *Keep my number* (use the test values). | "Each line can keep its number, choose eSIM or a SIM card, or come with a new phone." |
-| 0:55 | **Checkout**: use the test values on each step, then use the test card and **Place order**. | "Checkout validates like the real thing. Here's the receipt, the new numbers and an eSIM code." Optionally show the declined card first. |
-| 1:15 | **Go to my account**. Change a plan, add 5 GB, open an eSIM code, open a receipt. | "Self-service account: usage, plan changes, add-ons, autopay, receipts." |
-| 1:30 | **Refill** in the top bar: use the test number, pick an amount, pay with the test card. | "Refill works without signing in." |
-| 1:40 | Open the chat button and ask *Check coverage for 59330*. | "An assistant that answers common questions and understands ZIP codes and IMEIs." |
-| 1:50 | **Lifeline → Track** with `LL-4821-73`, click *Simulate next step*. Then **Agents → Agent portal** with the test agent and record a sale. | "Programs and the agent channel are part of the same system." |
-| 2:00 | **Reset demo**. | "And it all resets for the next demo." |
+| 0:40 | Back at the top, click **Add 3 lines to cart**. In the cart, switch one line to *SIM card* and turn on *Keep my current number* (click **fill all four** test values). | "Each line can keep its number, choose eSIM or a SIM card, or come with a new phone." |
+| 0:55 | **Continue to checkout**: click the test values on each step (name, email, test address), pick the **4242 · approved** test card, tick the terms, **Place order**. | "Checkout validates like the real thing. Here's the receipt, the new numbers and an eSIM code." Optionally pick the **declined** card first to show the error. |
+| 1:15 | **Go to my account**. On a line: **Change plan**, **Add data** (5 GB), **Show eSIM code**; under Payments open a **Receipt**. | "Self-service account: usage, plan changes, add-ons, autopay, receipts." |
+| 1:30 | **Refill** in the top bar: click the test number, **Continue**, keep the suggested amount, pick **4242 (approved)**, pay. | "Refill works without signing in." |
+| 1:40 | Click the round chat button (bottom right) and ask *Check coverage for 59330*. | "An assistant that answers common questions and understands ZIP codes and IMEIs." |
+| 1:50 | Open `/lifeline?track=LL-4821-73` (or **Lifeline → Track an application**) and click **Simulate next step (demo)**. Then **Agents → Agent portal → Use the test agent → Record a sale**. | "Programs and the agent channel are part of the same system." |
+| 2:00 | **Reset demo** (top bar) → **Reset everything**. | "And it all resets for the next demo." |
 
 ## How it's built
 
@@ -74,5 +74,20 @@ Every field that could block a flow has a **"Use test value"** link. The values 
 - `lib/store.ts`: a tiny `useSyncExternalStore` store persisted to `localStorage`, with a hydration guard. `lib/actions.ts` holds every state change (cart, checkout, account, refill, activation, Lifeline, agents, support).
 - `lib/assistant.ts`: a rule-based assistant that runs in the browser, matches the FAQ and recognises ZIP codes and IMEIs.
 - `DESIGN.md`: the design system and the contract the page groups were built against.
+
+## What was tested
+
+Production build (`next build && next start`) in Chromium via Playwright:
+
+- **Every route** at 1440px and 320px, light and dark: no console errors, no horizontal scrolling, one `<h1>` per page, and every button, link and field has an accessible name.
+- **End-to-end flows**, checked against the saved state rather than just the screen:
+  - home line builder → cart → checkout (declined card, then the approved one) → receipt → account
+  - signed-out refill
+  - eSIM activation
+  - Lifeline tracking to "approved"
+  - recording an agent sale
+  - separate data per account, then reset
+  - an assistant answer for a ZIP code
+  - mobile menu navigation and `?zip=` / `?imei=` deep links
 
 All data is fictional. Phone numbers use the 555-01xx range, and nothing is charged or sent anywhere.
