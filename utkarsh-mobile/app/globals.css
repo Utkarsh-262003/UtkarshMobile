@@ -4,10 +4,18 @@
  * critique: P5 H4 S5 R4
  */
 
+/* Overpass draws the middle dot "·" with zero advance width, so it collides with the next word.
+   This face covers only U+00B7 and borrows the glyph from a standard system sans. */
+@font-face {
+  font-family: "UM Dot";
+  src: local("Arial"), local("Helvetica"), local("Helvetica Neue"), local("Roboto"), local("Segoe UI"), local("DejaVu Sans"), local("Liberation Sans");
+  unicode-range: U+00B7;
+}
+
 :root {
   /* type: families come from next/font variables set on <html> */
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-ui: var(--font-overpass), "Overpass", system-ui, sans-serif;
+  --font-ui: "UM Dot", var(--font-overpass), "Overpass", system-ui, sans-serif;
   --font-mono: var(--font-overpass-mono), "Overpass Mono", ui-monospace, monospace;
 
   /* colour: light ("Daylight") */

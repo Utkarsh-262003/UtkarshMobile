@@ -86,9 +86,11 @@ export function Header() {
                 {cartCount}
               </span>
             </Link>
-            <button type="button" className={`${s.tool} ${s.menuBtn}`} aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen((o) => !o)}>
+            <button type="button" className={`${s.tool} ${s.menuBtn}`} aria-expanded={menuOpen} aria-controls="site-menu" aria-label={menuOpen ? "Close menu" : "Menu"} onClick={() => setMenuOpen((o) => !o)}>
               <Icon name={menuOpen ? "x" : "menu"} size={18} />
-              <span className={s.toolText}>Menu</span>
+              <span className={s.toolText} aria-hidden>
+                Menu
+              </span>
             </button>
           </div>
         </div>
