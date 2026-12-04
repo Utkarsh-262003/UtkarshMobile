@@ -1,0 +1,327 @@
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-7);
+  align-items: start;
+}
+
+.main {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.aside {
+  position: sticky;
+  top: var(--s-9);
+  min-width: 0;
+  padding: var(--s-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--bg-3);
+}
+
+/* route map box */
+.map {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+}
+
+.mapHead {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--s-5);
+  border-bottom: 1px solid var(--rule);
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+}
+
+.mapArt {
+  padding: var(--s-2) var(--s-5);
+}
+
+/* lines */
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.line {
+  display: grid;
+  gap: var(--s-5);
+  padding: var(--s-5) 0 var(--s-6);
+  border-bottom: 1px solid var(--rule);
+}
+
+.lineHead {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.ring {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 4px solid var(--c);
+  background: var(--bg);
+}
+
+.lineTitle {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  font: 700 var(--t-md) / 1.2 var(--font-ui);
+  min-width: 0;
+}
+
+.planName {
+  font: 500 28px / 1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.linePrice {
+  font: 500 28px / 1 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.linePrice small {
+  font: 400 13px var(--font-ui);
+  color: var(--ink-2);
+}
+
+.listPrice {
+  margin-right: var(--s-2);
+  font: 400 var(--t-sm) var(--font-mono);
+  color: var(--ink-2);
+  text-decoration: line-through;
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: 36px;
+  padding: 0 var(--s-3);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  font: 600 13px / 1 var(--font-ui);
+  color: var(--ink-2);
+  transition:
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.remove:hover {
+  border-color: var(--rule);
+  color: var(--err);
+}
+
+.remove:active {
+  transform: translateY(1px);
+}
+
+.removeText {
+  padding-top: 2px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--s-4);
+}
+
+.seg {
+  min-width: 0;
+}
+
+/* device */
+.device {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+}
+
+.deviceArt {
+  display: grid;
+  place-items: center;
+}
+
+.deviceIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  color: var(--ink-2);
+}
+
+.deviceText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.deviceName {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.deviceName:hover {
+  color: var(--wine);
+  text-decoration: underline;
+}
+
+.deviceMeta {
+  font-size: 13px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.deviceMeta a {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.deviceMeta a:hover {
+  color: var(--wine);
+}
+
+.devicePrice {
+  display: grid;
+  justify-items: end;
+  font: 600 var(--t-sm) / 1.3 var(--font-mono);
+  white-space: nowrap;
+}
+
+.devicePrice small {
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+/* keep my number */
+.number {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.port {
+  display: grid;
+  gap: var(--s-4);
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--rule);
+}
+
+.portGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5) var(--s-4);
+}
+
+.note {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* add + autopay */
+.extras {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.addRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-4);
+}
+
+.autopay {
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+}
+
+.fine {
+  font-size: 13px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.faq {
+  max-width: 820px;
+  border-top: 1px solid var(--ink);
+}
+
+@media (max-width: 1000px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aside {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .controls,
+  .portGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lineHead {
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+  }
+  .linePrice {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 24px;
+  }
+  .remove {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .removeText {
+    display: none;
+  }
+  .planName {
+    font-size: 24px;
+  }
+  .aside {
+    padding: var(--s-4);
+  }
+  .mapHead,
+  .mapArt {
+    padding-inline: var(--s-4);
+  }
+  .port {
+    padding-left: var(--s-3);
+  }
+  .autopay {
+    padding: var(--s-4);
+  }
+}
+
+@media (max-width: 400px) {
+  .seg button {
+    font-size: 12px;
+    padding-inline: 2px;
+    letter-spacing: 0;
+  }
+}

@@ -1,0 +1,51 @@
+.scale {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  min-width: 0;
+}
+
+.step {
+  display: grid;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.bar {
+  height: 6px;
+  border-radius: 1px;
+  background: var(--rule);
+}
+
+.step:first-child .bar {
+  border-radius: 3px 1px 1px 3px;
+}
+
+.step:last-child .bar {
+  border-radius: 1px 3px 3px 1px;
+}
+
+.ok .on .bar {
+  background: var(--ok);
+}
+
+.warn .on .bar {
+  background: var(--warn);
+}
+
+.err .on .bar {
+  background: var(--err);
+}
+
+.name {
+  font: 400 10px / 1.2 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.current .name {
+  color: var(--ink);
+  font-weight: 700;
+}

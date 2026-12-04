@@ -1,0 +1,103 @@
+.summary {
+  display: grid;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--ink);
+}
+
+.title {
+  font: 500 var(--d-sm) / 1.05 var(--font-display);
+}
+
+.sample {
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+}
+
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  gap: var(--s-3);
+  align-items: start;
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ring {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border-radius: 50%;
+  border: 3.5px solid;
+  background: var(--bg);
+}
+
+.lineText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lineName {
+  font-weight: 700;
+  font-size: var(--t-sm);
+}
+
+.lineMeta {
+  font-size: 13px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.linePrice {
+  font: 600 var(--t-sm) / 1.4 var(--font-mono);
+  white-space: nowrap;
+  text-align: right;
+}
+
+.linePrice small {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.list {
+  margin-right: var(--s-2);
+  text-decoration: line-through;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.after {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+
+.afterNum {
+  font: 500 var(--t-xl) / 1 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink);
+}
+
+.footer {
+  display: grid;
+  gap: var(--s-3);
+  padding-top: var(--s-2);
+}

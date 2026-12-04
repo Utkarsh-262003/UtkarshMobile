@@ -1,0 +1,62 @@
+.tile {
+  display: grid;
+  gap: var(--s-1);
+  height: 100%;
+  padding: var(--s-5);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.tile:hover {
+  background: var(--bg-2);
+}
+
+.tile:active {
+  transform: translateY(1px);
+}
+
+.tile:focus-visible {
+  outline-offset: -2px;
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  height: 160px;
+  margin-bottom: var(--s-4);
+}
+
+.brand {
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+}
+
+.name {
+  font: 500 26px / 1.1 var(--font-display);
+  transition: color var(--dur) var(--ease);
+}
+
+.tile:hover .name {
+  color: var(--wine);
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-3);
+}
+
+.price {
+  font: 600 var(--t-sm) / 1 var(--font-mono);
+  white-space: nowrap;
+}

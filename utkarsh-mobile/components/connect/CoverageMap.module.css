@@ -1,0 +1,330 @@
+.figure {
+  --sym-fill: var(--bg-2);
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--rule);
+  font: 400 11px / 1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* graticule: hairlines at any size */
+.grat {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  animation: fade 900ms var(--ease-out) both;
+}
+
+.gridLabels text {
+  font: 400 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  fill: var(--ink-2);
+}
+
+.insetBox {
+  fill: var(--bg-2);
+  stroke: var(--ink-2);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.insetLabel {
+  font: 400 10px var(--font-mono);
+  letter-spacing: 0.12em;
+  fill: var(--ink-2);
+}
+
+/* schematic links */
+.link {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawLink {
+  stroke-width: 3.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw 1.4s var(--ease) both;
+}
+
+.lteLink {
+  stroke-width: 2.5;
+  stroke-dasharray: 1 8;
+  opacity: 0.8;
+  animation: fadeSoft 1s var(--ease-out) both;
+}
+
+/* stations */
+.station {
+  cursor: pointer;
+}
+
+.station:focus {
+  outline: none;
+}
+
+.hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2.5;
+  transition: stroke var(--dur) var(--ease);
+}
+
+.station:focus-visible .hit {
+  stroke: var(--focus);
+}
+
+.halo {
+  fill: var(--ink);
+  opacity: 0.07;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.station:hover .halo,
+.active .halo {
+  opacity: 0.14;
+}
+
+.pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 520ms var(--ease-out) both;
+}
+
+.station:active .halo {
+  opacity: 0.22;
+}
+
+.label text {
+  paint-order: stroke;
+  stroke: var(--bg-2);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.city {
+  font: 600 15px var(--font-ui);
+  fill: var(--ink);
+  transition: fill var(--dur) var(--ease);
+}
+
+.caption {
+  font: 400 10px var(--font-mono);
+  letter-spacing: 0.1em;
+  fill: var(--ink-2);
+}
+
+.station:hover .city,
+.active .city {
+  fill: var(--wine);
+}
+
+.active .city {
+  font-weight: 800;
+}
+
+/* the pin */
+.pin {
+  transition: transform 900ms var(--ease);
+}
+
+.pinDrop {
+  animation: drop 640ms var(--ease-out) both;
+}
+
+.pulse {
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.4s var(--ease-out) infinite;
+}
+
+.pinRing {
+  fill: var(--bg-2);
+  stroke: var(--wine);
+  stroke-width: 3.5;
+}
+
+.pinCore {
+  fill: var(--wine);
+}
+
+.stem {
+  stroke: var(--sign);
+  stroke-width: 2;
+}
+
+.tag {
+  fill: var(--sign);
+}
+
+.tagText {
+  font: 600 16px var(--font-mono);
+  letter-spacing: 0.14em;
+  fill: var(--sign-ink);
+}
+
+/* legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-6);
+  padding: var(--s-4) var(--s-5);
+  border-top: 1px solid var(--rule);
+}
+
+.keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.keys li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  white-space: nowrap;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.8);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+@media (max-width: 900px) {
+  .caption {
+    display: none;
+  }
+}
+
+/* Phones: the map is ~290px wide, so labels go and symbols and the pin grow. */
+@media (max-width: 640px) {
+  .head {
+    padding: var(--s-3) var(--s-4);
+  }
+  .label,
+  .gridLabels,
+  .insetLabel {
+    display: none;
+  }
+  .symScale {
+    transform: scale(1.7);
+  }
+  .pinScale {
+    transform: scale(2.1);
+  }
+  .legend {
+    padding: var(--s-3) var(--s-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grat,
+  .drawLink,
+  .lteLink,
+  .pop,
+  .pinDrop {
+    animation: none;
+  }
+  .pin {
+    transition: none;
+  }
+  .pulse {
+    animation: none;
+    opacity: 0.4;
+    transform: scale(1.6);
+  }
+}

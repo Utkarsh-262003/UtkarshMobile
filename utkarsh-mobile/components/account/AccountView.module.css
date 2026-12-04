@@ -1,0 +1,133 @@
+/* Pre-hydration placeholder: keeps the header's height without showing any account copy. */
+.ghost {
+  visibility: hidden;
+}
+
+.loading {
+  min-height: 70vh;
+}
+
+/* Header facts: three figures on a ticket-like rule */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.facts > div {
+  display: grid;
+  gap: var(--s-1);
+  align-content: start;
+  padding: var(--s-4) var(--s-4) 0 0;
+  min-width: 0;
+}
+
+.facts > div + div {
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--rule);
+}
+
+.facts dt {
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.figure {
+  font: 500 44px / 1 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.figureNote {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* Route map band */
+.map {
+  margin: 0 0 var(--s-6);
+  border-top: 1px solid var(--ink);
+}
+
+.mapHead {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--rule);
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+}
+
+.mapDraw {
+  max-width: 760px;
+  padding: var(--s-5) 0 var(--s-3);
+}
+
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+/* Profile */
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-7);
+  align-items: start;
+  border-top: 1px solid var(--ink);
+}
+
+.profile dd {
+  overflow-wrap: anywhere;
+}
+
+.signOut {
+  display: grid;
+  gap: var(--s-4);
+  justify-items: start;
+  padding-top: var(--s-4);
+}
+
+.signOutText {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  max-width: 44ch;
+}
+
+@media (max-width: 900px) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+}
+
+@media (max-width: 480px) {
+  .facts > div {
+    padding-right: var(--s-2);
+  }
+  .facts > div + div {
+    padding-left: var(--s-2);
+  }
+  .figure {
+    font-size: 30px;
+  }
+  .facts dt {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    white-space: normal;
+  }
+}

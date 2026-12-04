@@ -1,0 +1,42 @@
+.icon {
+  flex: none;
+  display: block;
+  overflow: visible;
+}
+
+.ultra {
+  fill: var(--sym-fill, var(--bg));
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.core {
+  fill: var(--ink);
+}
+
+.mid {
+  fill: var(--sym-fill, var(--bg));
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.lte {
+  fill: var(--ink);
+}
+
+.pinHalo {
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 1.5;
+  opacity: 0.45;
+}
+
+.pinRing {
+  fill: var(--sym-fill, var(--bg));
+  stroke: var(--wine);
+  stroke-width: 3;
+}
+
+.pinCore {
+  fill: var(--wine);
+}

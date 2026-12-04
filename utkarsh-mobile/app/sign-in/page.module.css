@@ -1,0 +1,4 @@
+.fallback {
+  min-height: 560px;
+  border-top: 1px solid var(--ink);
+}

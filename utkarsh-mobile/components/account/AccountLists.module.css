@@ -1,0 +1,290 @@
+/* Hairline tables for payments and orders. Collapse into stacked rows on narrow screens. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--ink);
+  font-size: var(--t-sm);
+}
+
+.table th {
+  padding: var(--s-3) var(--s-4) var(--s-3) 0;
+  border-bottom: 1px solid var(--rule);
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--s-4) var(--s-4) var(--s-4) 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+.table tbody tr {
+  transition: background-color var(--dur) var(--ease);
+}
+
+.table tbody tr:hover {
+  background: color-mix(in srgb, var(--bg-2) 60%, transparent);
+}
+
+.table .num {
+  text-align: right;
+}
+
+.date {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.desc > span {
+  display: block;
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.kind {
+  margin-top: 2px;
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.method {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.amount {
+  font: 500 24px / 1 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.action {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dim {
+  color: var(--ink-2);
+}
+
+.desc > .numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-3);
+}
+
+.none {
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ink);
+  color: var(--ink-2);
+}
+
+.noneText {
+  display: block;
+  max-width: 62ch;
+}
+
+.link {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.link:hover {
+  color: var(--wine);
+}
+
+.stack {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.subhead {
+  margin-bottom: var(--s-3);
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-2);
+}
+
+.simple {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.simple li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--t-sm);
+}
+
+.simpleDate {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  color: var(--ink-2);
+}
+
+/* receipt slip inside the dialog */
+.receipt {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  background: var(--bg-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  color: var(--ink);
+}
+
+.receiptHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px dashed var(--rule);
+}
+
+.receiptBrand {
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-2);
+}
+
+.receiptAmount {
+  margin-top: var(--s-2);
+  font: 500 52px / 1 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.receiptDesc {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.receiptNote {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s-1) var(--s-3);
+    align-items: center;
+    padding: var(--s-4) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .table td {
+    display: block;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .table td.num,
+  .table td.action {
+    text-align: right;
+    width: auto;
+  }
+  .table .method,
+  .table .mono {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .amount {
+    font-size: 22px;
+  }
+  .desc > .numbers > span {
+    white-space: nowrap;
+  }
+  .payments td:nth-child(1) {
+    grid-area: 1 / 1;
+  }
+  .payments td:nth-child(2) {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+  .payments td:nth-child(3) {
+    grid-area: 3 / 1;
+  }
+  .payments td:nth-child(4) {
+    grid-area: 4 / 1;
+  }
+  .payments td:nth-child(5) {
+    grid-area: 1 / 2;
+  }
+  .payments td:nth-child(6) {
+    grid-area: 3 / 2 / 5 / 3;
+  }
+  .orders td:nth-child(1) {
+    grid-area: 1 / 1;
+  }
+  .orders td:nth-child(2) {
+    grid-area: 2 / 1;
+  }
+  .orders td:nth-child(3) {
+    grid-area: 2 / 2;
+  }
+  .orders td:nth-child(4) {
+    grid-area: 3 / 1;
+  }
+  .orders td:nth-child(5) {
+    grid-area: 3 / 2;
+  }
+  .orders td:nth-child(6) {
+    grid-area: 1 / 2;
+  }
+  .receipt {
+    padding: var(--s-4);
+  }
+  .receiptAmount {
+    font-size: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table tbody tr {
+    transition: none;
+  }
+}

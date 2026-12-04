@@ -1,0 +1,41 @@
+/* Hydrating placeholder: three faint hairline bars, no motion */
+.hydrating {
+  display: grid;
+  gap: var(--s-4);
+  min-height: 40vh;
+  align-content: start;
+  padding-block: var(--s-5);
+}
+
+.bar {
+  display: block;
+  height: var(--s-5);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+}
+
+.short {
+  width: 40%;
+}
+
+/* Swatches */
+.swatches {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px var(--bg),
+    0 0 0 2px var(--rule);
+}
+
+.sm .swatch {
+  width: 10px;
+  height: 10px;
+}
