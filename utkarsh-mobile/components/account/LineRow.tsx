@@ -39,6 +39,9 @@ function esimCode(line: AccountLine): string {
 
 type Which = "plan" | "data" | "status" | "esim" | null;
 
+/** One-click sample name for the rename field (TEST has no line-name value). */
+const SAMPLE_LINE_NAME = "Work phone";
+
 export function LineRow({ line, index, lineCount }: { line: AccountLine; index: number; lineCount: number }) {
   const plan = getPlan(line.planId);
   const price = perLinePrice(line.planId, lineCount, line.autopay);
@@ -79,7 +82,6 @@ export function LineRow({ line, index, lineCount }: { line: AccountLine; index: 
   }
 
   const chosenPlan = getPlan(planChoice);
-  const chosenPrice = perLinePrice(planChoice, lineCount, line.autopay);
   const addOn = DATA_ADD_ONS.find((a) => String(a.gb) === dataChoice) ?? DATA_ADD_ONS[0];
   const suspended = line.status === "suspended";
   const canSuspend = line.status === "active" || suspended;
@@ -106,6 +108,7 @@ export function LineRow({ line, index, lineCount }: { line: AccountLine; index: 
                 maxLength={40}
                 autoFocus
                 error={draftError}
+                testValue={{ value: SAMPLE_LINE_NAME, onUse: (v) => (setDraft(v), setDraftError(null)) }}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Escape") setEditing(false);
@@ -214,7 +217,7 @@ export function LineRow({ line, index, lineCount }: { line: AccountLine; index: 
               Add data
             </Button>
           )}
-          <Button href={`/refill?number=${encodeURIComponent(line.number)}`} size="sm" variant="quiet" icon="refresh">
+          <Button href={`/refill?number=${onlyDigits(line.number)}`} size="sm" variant="quiet" icon="refresh">
             Refill
           </Button>
           {line.sim === "esim" && (
@@ -247,7 +250,7 @@ export function LineRow({ line, index, lineCount }: { line: AccountLine; index: 
                 close();
               }}
             >
-              {planChoice === line.planId ? "Current plan" : `Switch to ${chosenPlan.name} · ${money(chosenPrice)}/mo`}
+              {planChoice === line.planId ? "Current plan" : `Switch to ${chosenPlan.name}`}
             </Button>
           </>
         }

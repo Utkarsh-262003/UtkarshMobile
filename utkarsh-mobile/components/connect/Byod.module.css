@@ -1,0 +1,133 @@
+/* Step 1: *#06# */
+.dial {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5) 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+.dialLabel {
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-2);
+}
+
+.dialCode {
+  font: 600 clamp(48px, 6vw, 72px) / 1 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+
+.dialNote {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+
+.tabsTitle {
+  margin-bottom: var(--s-2);
+  font: 500 26px / 1.1 var(--font-display);
+}
+
+/* Settings path drawn as stops on a line */
+.path {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-6);
+}
+
+.path li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.path li::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 3px solid var(--route-local);
+  background: var(--bg);
+}
+
+.path li:last-child::before {
+  background: var(--route-local);
+}
+
+.path li + li::after {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--s-6) + 4px);
+  top: 50%;
+  width: calc(var(--s-6) - 8px);
+  height: 3px;
+  margin-top: -2px;
+  border-radius: 2px;
+  background: var(--route-local);
+}
+
+.pathNote {
+  margin-top: var(--s-4);
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+
+/* Step 2 */
+.tests {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.out {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.out:empty {
+  display: none;
+}
+
+.unlock {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  border-top: 1px solid var(--rule);
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+
+.steps li::before {
+  content: counter(step, upper-roman) ".";
+  font: 500 24px / 1 var(--font-display);
+  color: var(--wine);
+}
+
+.steps strong {
+  color: var(--ink);
+}

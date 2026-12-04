@@ -370,6 +370,15 @@
   }
 }
 
+@media (max-width: 600px) {
+  .notActions {
+    width: 100%;
+  }
+  .notActions > button {
+    flex: 1 1 auto;
+  }
+}
+
 @media (max-width: 560px) {
   .trackForm {
     grid-template-columns: minmax(0, 1fr);

@@ -98,7 +98,8 @@ export const PARALLEL_LABELS = PARALLELS.map((lat) => {
       break;
     }
   }
-  return at && at[1] > 24 && at[1] < VB_H - 40 ? { text: `${lat}°N`, x: 10, y: r1(at[1] - 6) } : null;
+  const clear = at && at[1] > 24 && at[1] < VB_H - 40 && (at[1] < INSET.y - 8 || at[1] > INSET.y + INSET.h + 16);
+  return at && clear ? { text: `${lat}°N`, x: 10, y: r1(at[1] - 6) } : null;
 }).filter((l): l is { text: string; x: number; y: number } => !!l);
 
 export const MERIDIAN_LABELS = MERIDIANS.filter((lon) => lon % 10 === 0)
@@ -117,14 +118,14 @@ export const INSET_GRID = {
 };
 
 /* ---------- stations ---------- */
-type Anchor = "start" | "end";
+type Anchor = "start" | "middle" | "end";
 const LABEL: Record<string, { dx: number; dy: number; anchor: Anchor }> = {
-  "98101": { dx: 20, dy: 4, anchor: "start" },
-  "94103": { dx: 18, dy: 4, anchor: "start" },
+  "98101": { dx: -20, dy: 4, anchor: "end" },
+  "94103": { dx: -14, dy: 36, anchor: "start" },
   "80202": { dx: 18, dy: 22, anchor: "start" },
-  "59330": { dx: 14, dy: 4, anchor: "start" },
+  "59330": { dx: 0, dy: 28, anchor: "middle" },
   "78701": { dx: 22, dy: 4, anchor: "start" },
-  "60601": { dx: -20, dy: -20, anchor: "end" },
+  "60601": { dx: -18, dy: 30, anchor: "end" },
   "10001": { dx: 20, dy: 4, anchor: "start" },
   "30303": { dx: 22, dy: 4, anchor: "start" },
   "33101": { dx: 18, dy: 4, anchor: "start" },
@@ -149,40 +150,43 @@ export const STATIONS: Station[] = METROS.map((m) => ({
 }));
 
 /* ---------- schematic network: octilinear links between stations, like a transit diagram ---------- */
-const LINKS: [string, string][] = [
+/** "mid" puts the 45° run in the middle; "first"/"last" put it at one end to keep labels clear. */
+type Bend = "mid" | "first" | "last";
+const LINKS: [string, string, Bend?][] = [
   ["98101", "94103"],
   ["94103", "80202"],
   ["98101", "59330"],
-  ["59330", "60601"],
+  ["59330", "60601", "last"],
   ["80202", "60601"],
   ["80202", "78701"],
-  ["78701", "30303"],
+  ["78701", "30303", "first"],
   ["30303", "33101"],
   ["30303", "10001"],
   ["60601", "10001"],
   ["60601", "30303"],
 ];
 
-function octilinear(a: MapPoint, b: MapPoint): string {
+function octilinear(a: MapPoint, b: MapPoint, bend: Bend = "mid"): string {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const ax = Math.abs(dx);
   const ay = Math.abs(dy);
   const diag = Math.min(ax, ay);
-  const half = (Math.max(ax, ay) - diag) / 2;
+  const rest = Math.max(ax, ay) - diag;
+  const lead = bend === "first" ? 0 : bend === "last" ? rest : rest / 2;
   const sx = Math.sign(dx);
   const sy = Math.sign(dy);
   // straight run, 45° diagonal, straight run
-  const p1: [number, number] = ax >= ay ? [a.x + sx * half, a.y] : [a.x, a.y + sy * half];
+  const p1: [number, number] = ax >= ay ? [a.x + sx * lead, a.y] : [a.x, a.y + sy * lead];
   const p2: [number, number] = [p1[0] + sx * diag, p1[1] + sy * diag];
   return `M${a.x} ${a.y}L${r1(p1[0])} ${r1(p1[1])}L${r1(p2[0])} ${r1(p2[1])}L${b.x} ${b.y}`;
 }
 
 const byZip = Object.fromEntries(STATIONS.map((s) => [s.zip, s]));
 
-export const NETWORK_LINKS = LINKS.filter(([a, b]) => byZip[a] && byZip[b] && !byZip[a].inset && !byZip[b].inset).map(([a, b]) => ({
+export const NETWORK_LINKS = LINKS.filter(([a, b]) => byZip[a] && byZip[b] && !byZip[a].inset && !byZip[b].inset).map(([a, b, bend]) => ({
   id: `${a}-${b}`,
-  d: octilinear(byZip[a], byZip[b]),
+  d: octilinear(byZip[a], byZip[b], bend),
   /** Links that touch an LTE-only station are drawn dashed. */
   lte: byZip[a].network === "4G LTE" || byZip[b].network === "4G LTE",
 }));

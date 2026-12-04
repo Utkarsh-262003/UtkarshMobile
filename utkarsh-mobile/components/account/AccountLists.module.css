@@ -56,7 +56,7 @@
 }
 
 .kind {
-  margin-top: 2px;
+  margin-top: var(--s-1);
   font: 400 11px / 1.4 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.12em;

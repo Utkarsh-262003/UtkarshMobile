@@ -1,0 +1,356 @@
+/* Refill wizard: journey + one step on the left, a sticky summary on the right. */
+.wizard {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-8);
+  align-items: start;
+}
+
+.main {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.step {
+  display: grid;
+  gap: var(--s-5);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--ink);
+  min-width: 0;
+}
+
+.stepHead {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.stepNo {
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--wine);
+}
+
+.stepTitle {
+  font: 500 var(--d-sm) / 1.05 var(--font-display);
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.stepTitle:focus {
+  outline: none;
+}
+
+.stepTitle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.stepText {
+  color: var(--ink-2);
+  max-width: 56ch;
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* quick picks for signed-in customers */
+.picks {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.picksLabel {
+  font: 700 13px / 1.3 var(--font-ui);
+}
+
+.pickList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  grid-template-areas: "dot label number" "dot meta number";
+  column-gap: var(--s-3);
+  align-items: center;
+  width: 100%;
+  padding: var(--s-3) var(--s-2);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.pick > span:first-child {
+  grid-area: dot;
+}
+
+.pick:hover {
+  background: var(--bg-2);
+}
+
+.pick:active {
+  transform: translateY(1px);
+}
+
+.pick[aria-pressed="true"] {
+  background: var(--bg-3);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.pick:focus-visible {
+  outline-offset: -2px;
+}
+
+.pickLabel {
+  grid-area: label;
+  font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pickMeta {
+  grid-area: meta;
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+}
+
+.pickNumber {
+  grid-area: number;
+  font: 400 var(--t-sm) / 1.4 var(--font-mono);
+  white-space: nowrap;
+}
+
+/* amount */
+.amounts {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.customField {
+  max-width: 280px;
+}
+
+.amountPlaceholder {
+  min-height: 200px;
+}
+
+/* card */
+.cardRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+
+/* back / continue */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--rule);
+}
+
+/* done */
+.receipt {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  background: var(--bg-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+}
+
+.receiptAmount {
+  font: 500 56px / 1 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.receipt dd {
+  overflow-wrap: anywhere;
+}
+
+.receiptFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.sampleNote {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.doneActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+/* summary */
+.aside {
+  position: sticky;
+  top: var(--s-9);
+  min-width: 0;
+}
+
+.summary {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+}
+
+.summaryHead {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--rule);
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+}
+
+.summaryRows {
+  margin: 0;
+  display: grid;
+}
+
+.summaryRows > div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: baseline;
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.summaryRows dt {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.summaryRows dd {
+  margin: 0;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.summaryRows .mono {
+  white-space: normal;
+}
+
+.empty {
+  font: 400 13px / 1.4 var(--font-ui);
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+.summaryLine {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+
+.summaryAmount {
+  font: 500 32px / 1.1 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.facts li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: var(--s-2);
+}
+
+.facts li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: calc(var(--s-1) * 1.5);
+  border-radius: 50%;
+  border: 2px solid var(--ink-2);
+}
+
+@media (max-width: 1000px) {
+  .wizard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-7);
+  }
+  .aside {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .cardRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .customField {
+    max-width: none;
+  }
+  .receipt {
+    padding: var(--s-4);
+  }
+  .receiptAmount {
+    font-size: 44px;
+  }
+  .nav > a,
+  .nav > button {
+    flex: 1 1 auto;
+  }
+  .doneActions > a,
+  .doneActions > button {
+    width: 100%;
+  }
+  .pick {
+    grid-template-areas: "dot label" "dot number" "dot meta";
+    grid-template-columns: 14px minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pick {
+    transition: none;
+  }
+}

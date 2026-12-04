@@ -136,6 +136,33 @@ export function newNumber(zip = "78701"): string {
 
 /* ============================== auth ============================== */
 
+/**
+ * Makes `user` the active account. Each email keeps its own lines, orders, payments and
+ * activations: the current account's data is stashed and the incoming email's data (if any) restored.
+ */
+function switchAccount(s: AppState, user: User): AppState {
+  const email = user.email.trim().toLowerCase();
+  const current = (s.accountEmail ?? s.user?.email ?? null)?.toLowerCase() ?? null;
+  if (current === null || current === email) {
+    return { ...s, user: s.user && s.user.email.toLowerCase() === email ? s.user : user, accountEmail: email };
+  }
+  const accounts = { ...s.accounts };
+  const ownerUser = s.user ?? accounts[current]?.user ?? { name: current.split("@")[0], email: current, since: todayISO() };
+  accounts[current] = { user: ownerUser, lines: s.lines, orders: s.orders, payments: s.payments, activations: s.activations };
+  const saved = accounts[email];
+  delete accounts[email];
+  return {
+    ...s,
+    accounts,
+    accountEmail: email,
+    user: saved?.user ?? user,
+    lines: saved?.lines ?? [],
+    orders: saved?.orders ?? [],
+    payments: saved?.payments ?? [],
+    activations: saved?.activations ?? [],
+  };
+}
+
 function seedDemoLines(): AccountLine[] {
   const renews = addDays(todayISO(), 12);
   return [
@@ -156,14 +183,13 @@ function seedDemoPayments(): Payment[] {
 /** Signs in with the test account and seeds two sample lines if the account has none. */
 export function signInDemo(): User {
   const user: User = { name: TEST.account.name, email: TEST.account.email, since: addDays(todayISO(), -75) };
-  setState((s) => ({
-    ...s,
-    user,
-    lines: s.lines.length ? s.lines : seedDemoLines(),
-    payments: s.payments.length ? s.payments : seedDemoPayments(),
-  }));
-  toast(`Signed in as ${user.name} (test account).`, "success");
-  return user;
+  setState((s) => {
+    const t = switchAccount(s, user);
+    return { ...t, lines: t.lines.length ? t.lines : seedDemoLines(), payments: t.payments.length ? t.payments : seedDemoPayments() };
+  });
+  const signedIn = getState().user ?? user;
+  toast(`Signed in as ${signedIn.name} (test account).`, "success");
+  return signedIn;
 }
 
 /**
@@ -175,8 +201,9 @@ export function signIn(email: string, password: string, name?: string): { ok: tr
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return { ok: false, message: "Enter an email address like name@example.com." };
   if (password.length < 4) return { ok: false, message: "Passwords are at least 4 characters in this demo." };
   if (e === TEST.account.email) return { ok: true, user: signInDemo() };
-  const user: User = { name: name?.trim() || e.split("@")[0], email: e, since: todayISO() };
-  setState((s) => ({ ...s, user }));
+  const fresh: User = { name: name?.trim() || e.split("@")[0], email: e, since: todayISO() };
+  setState((s) => switchAccount(s, fresh));
+  const user = getState().user ?? fresh;
   toast(`Signed in as ${user.email}.`, "success");
   return { ok: true, user };
 }
@@ -246,14 +273,16 @@ export function placeOrder(input: PlaceOrderInput): { ok: true; order: Order } |
     method: card.label,
     description: `Order ${order.id} · ${s.cart.lines.length} ${s.cart.lines.length === 1 ? "line" : "lines"}`,
   };
-  setState((st) => ({
-    ...st,
-    user: st.user ?? { name: input.name.trim(), email: input.email.trim(), since: order.createdAt },
-    lines: [...st.lines, ...created],
-    orders: [order, ...st.orders],
-    payments: [payment, ...st.payments],
-    cart: { ...st.cart, lines: [] },
-  }));
+  setState((prev) => {
+    const st = prev.user ? prev : switchAccount(prev, { name: input.name.trim(), email: input.email.trim().toLowerCase(), since: order.createdAt });
+    return {
+      ...st,
+      lines: [...st.lines, ...created],
+      orders: [order, ...st.orders],
+      payments: [payment, ...st.payments],
+      cart: { ...st.cart, lines: [] },
+    };
+  });
   toast(`Order ${order.id} placed.`, "success");
   return { ok: true, order };
 }
@@ -399,12 +428,14 @@ export function activateSim(input: ActivateInput): { ok: true; line: AccountLine
     imei: onlyDigits(input.imei),
     ported: !!input.port,
   };
-  setState((st) => ({
-    ...st,
-    user: st.user ?? { name: input.contact!.name.trim(), email: input.contact!.email.trim(), since: todayISO() },
-    lines: pending ? st.lines.map((l) => (l.id === pending.id ? line : l)) : [...st.lines, line],
-    activations: [activation, ...st.activations],
-  }));
+  setState((prev) => {
+    const st = prev.user ? prev : switchAccount(prev, { name: input.contact!.name.trim(), email: input.contact!.email.trim().toLowerCase(), since: todayISO() });
+    return {
+      ...st,
+      lines: pending && st.lines.some((l) => l.id === pending.id) ? st.lines.map((l) => (l.id === pending.id ? line : l)) : [...st.lines, line],
+      activations: [activation, ...st.activations],
+    };
+  });
   toast(input.port ? `Activated. Moving ${line.number} over, usually within an hour.` : `Activated. Your number is ${line.number}.`, "success");
   return { ok: true, line, activation };
 }

@@ -17,6 +17,8 @@ export const INITIAL_STATE: AppState = Object.freeze({
   version: 1,
   cart: { lines: [], autopay: true },
   user: null,
+  accountEmail: null,
+  accounts: {},
   lines: [],
   orders: [],
   payments: [],

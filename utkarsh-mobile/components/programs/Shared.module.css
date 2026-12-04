@@ -336,7 +336,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s-2);
-  font: 500 26px / 1.1 var(--font-display);
+  font: 500 24px / 1.1 var(--font-display);
+  white-space: nowrap;
 }
 
 .toolTitle svg {

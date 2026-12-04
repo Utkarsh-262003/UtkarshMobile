@@ -1,0 +1,4 @@
+/* Page-level bits shared by the Get connected pages. */
+.faq {
+  border-top: 1px solid var(--ink);
+}

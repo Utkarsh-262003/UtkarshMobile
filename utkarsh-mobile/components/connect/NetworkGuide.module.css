@@ -1,0 +1,123 @@
+.layers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+
+.layer {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  padding: var(--s-6) var(--s-6) var(--s-6) 0;
+  min-width: 0;
+}
+
+.layer + .layer {
+  border-left: 1px solid var(--rule);
+  padding-left: var(--s-6);
+}
+
+.name {
+  font: 500 32px / 1.05 var(--font-display);
+}
+
+.text {
+  color: var(--ink-2);
+  max-width: 48ch;
+}
+
+.best {
+  display: grid;
+  gap: var(--s-1);
+  margin-top: var(--s-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.bestLabel {
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-2);
+}
+
+.tip {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--s-5);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--rule);
+}
+
+.tipIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--bg-3);
+}
+
+.tipBody {
+  display: grid;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.tipTitle {
+  font: 500 28px / 1.1 var(--font-display);
+}
+
+.paths {
+  margin: var(--s-2) 0 0;
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--t-sm);
+}
+
+.paths div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--s-3);
+}
+
+.paths dt {
+  font: 400 11px / 1.9 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-2);
+}
+
+.paths dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .layers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .layer,
+  .layer + .layer {
+    padding: var(--s-5) 0;
+    border-left: 0;
+  }
+  .layer + .layer {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 560px) {
+  .tip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+  .paths div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

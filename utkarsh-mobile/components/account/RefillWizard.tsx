@@ -69,13 +69,12 @@ export function RefillWizard() {
   const [paying, setPaying] = useState(false);
   const [payment, setPayment] = useState<Payment | null>(null);
 
+  /* Move focus to the new step's heading when the step changes (never on first load). */
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const firstRender = useRef(true);
+  const shownStep = useRef(step);
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
+    if (shownStep.current === step) return;
+    shownStep.current = step;
     headingRef.current?.focus();
   }, [step]);
 
@@ -90,6 +89,8 @@ export function RefillWizard() {
   const mode = line ? (choice ?? "plan") : "other";
   const customValue = custom.trim() ? parseCustom(custom) : null;
   const amount = mode === "plan" ? planPrice : custom.trim() ? (customValue ?? 0) : preset;
+  const amountValid = mode === "plan" || !custom.trim() || (customValue !== null && customValue >= MIN && customValue <= MAX);
+  const amountLabel = money(amount, { cents: !Number.isInteger(amount) });
 
   const color = plan ? plan.color : "--route-local";
 
@@ -309,7 +310,7 @@ export function RefillWizard() {
                 Back
               </Button>
               <Button id="refill-continue" type="submit" iconEnd="arrowRight" disabled={!hydrated}>
-                Continue with {money(amount, { cents: !Number.isInteger(amount) })}
+                {amountValid ? `Continue with ${amountLabel}` : "Continue"}
               </Button>
             </div>
           </form>
@@ -321,7 +322,7 @@ export function RefillWizard() {
             <div className={s.stepHead}>
               <p className={s.stepNo}>Step 3 of 3</p>
               <h3 className={s.stepTitle} ref={headingRef} tabIndex={-1}>
-                Pay {money(amount, { cents: !Number.isInteger(amount) })}
+                Pay {amountLabel}
               </h3>
               <p className={s.stepText}>Sample payment: use a test card below. Nothing is charged.</p>
             </div>
@@ -381,7 +382,7 @@ export function RefillWizard() {
                 Back
               </Button>
               <Button id="refill-pay" type="submit" icon="lock" loading={paying}>
-                {paying ? "Paying…" : `Pay ${money(amount, { cents: !Number.isInteger(amount) })}`}
+                {paying ? "Paying…" : `Pay ${amountLabel}`}
               </Button>
             </div>
           </form>
@@ -412,26 +413,30 @@ export function RefillWizard() {
                 ]}
                 total={{ label: "Amount paid", value: money(payment.amount, { cents: true }) }}
               />
-              <p className={s.sampleNote}>Sample payment from a demo website. No money moved.</p>
+              <div className={s.receiptFoot}>
+                <p className={s.sampleNote}>Sample payment from a demo website. No money moved.</p>
+                <Button
+                  id="refill-download"
+                  size="sm"
+                  variant="quiet"
+                  icon="download"
+                  onClick={() =>
+                    downloadText(
+                      receiptFileName(payment),
+                      receiptText(payment, line ? [{ label: "Renews on", value: formatDate(line.renewsOn) }] : []),
+                    )
+                  }
+                >
+                  Download
+                </Button>
+              </div>
             </div>
             <div className={s.doneActions}>
-              <Button id="refill-account" href="/account" iconEnd="arrowRight">
+              <Button href="/account" iconEnd="arrowRight">
                 Go to my account
               </Button>
               <Button id="refill-again" variant="secondary" icon="refresh" onClick={restart}>
                 Refill another number
-              </Button>
-              <Button
-                variant="quiet"
-                icon="download"
-                onClick={() =>
-                  downloadText(
-                    receiptFileName(payment),
-                    receiptText(payment, line ? [{ label: "Renews on", value: formatDate(line.renewsOn) }] : []),
-                  )
-                }
-              >
-                Download receipt
               </Button>
             </div>
           </div>
@@ -447,7 +452,7 @@ export function RefillWizard() {
           <dl className={s.summaryRows}>
             <div>
               <dt>Number</dt>
-              <dd className={s.mono}>{digits.length === 10 ? formatPhone(digits) : "Not chosen yet"}</dd>
+              <dd className={s.mono}>{digits.length === 10 ? formatPhone(digits) : <span className={s.empty}>Not chosen yet</span>}</dd>
             </div>
             {line && plan && (
               <div>
@@ -460,11 +465,19 @@ export function RefillWizard() {
             )}
             <div>
               <dt>Amount</dt>
-              <dd className={s.summaryAmount}>{step >= 1 && hydrated ? money(payment?.amount ?? amount, { cents: !Number.isInteger(payment?.amount ?? amount) }) : "—"}</dd>
+              <dd className={s.summaryAmount}>
+                {payment ? (
+                  money(payment.amount, { cents: !Number.isInteger(payment.amount) })
+                ) : step >= 1 && hydrated && amountValid ? (
+                  amountLabel
+                ) : (
+                  <span className={s.empty}>{step >= 1 && hydrated ? "Check the amount" : "Next step"}</span>
+                )}
+              </dd>
             </div>
             <div>
               <dt>Card</dt>
-              <dd className={s.mono}>{payment ? payment.method : step >= 2 && cardLast4 ? `•••• ${cardLast4}` : "—"}</dd>
+              <dd className={s.mono}>{payment ? payment.method : step >= 2 && cardLast4 ? `•••• ${cardLast4}` : <span className={s.empty}>At payment</span>}</dd>
             </div>
           </dl>
           <ul className={s.facts}>

@@ -1,0 +1,166 @@
+.wizard {
+  display: grid;
+  gap: var(--s-7);
+  scroll-margin-top: 96px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-8);
+  align-items: start;
+}
+
+.main {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.aside {
+  position: sticky;
+  top: 96px;
+  min-width: 0;
+}
+
+.stepHead {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.kicker {
+  font: 400 11px / 1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--wine);
+}
+
+.stepTitle {
+  font: 500 clamp(32px, 3.4vw, 44px) / 1.05 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.stepTitle:focus,
+.stepTitle:focus-visible {
+  outline: none;
+}
+
+.stepIntro {
+  color: var(--ink-2);
+  max-width: 56ch;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--rule);
+}
+
+.navMain {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-3);
+  margin-left: auto;
+}
+
+.fields {
+  display: grid;
+  gap: var(--s-5);
+  min-width: 0;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.subhead {
+  font: 500 26px / 1.1 var(--font-display);
+}
+
+.quietText {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.planTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.planPrice {
+  font: 500 24px / 1 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.planPrice small {
+  font: 400 12px / 1 var(--font-mono);
+  color: var(--ink-2);
+}
+
+/* summary panel in the aside */
+.summary {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.summaryHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+}
+
+.summaryTitle {
+  font: 500 26px / 1.1 var(--font-display);
+}
+
+.summaryNote {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+@media (max-width: 960px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-7);
+  }
+  .aside {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nav > *,
+  .navMain,
+  .navMain > * {
+    width: 100%;
+  }
+  .navMain {
+    order: -1;
+  }
+}

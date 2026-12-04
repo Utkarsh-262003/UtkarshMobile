@@ -84,11 +84,9 @@ export function PlanCompare() {
 
             <div className={`${s.cell} ${s.action}`}>
               <Button variant="secondary" size="sm" icon="plus" onClick={() => addLine(p.id)} disabled={full}>
-                Add a {p.name} line
+                Add {/^[AEIOU]/.test(p.name) ? "an" : "a"} {p.name} line
               </Button>
-              <p className={s.inCart} aria-live="polite">
-                {hydrated && inCart > 0 ? `${inCart} in your cart` : full ? "Cart is full" : " "}
-              </p>
+              <p className={s.inCart}>{hydrated && inCart > 0 ? `${inCart} in your cart` : full ? "Cart is full" : ""}</p>
             </div>
           </article>
         );

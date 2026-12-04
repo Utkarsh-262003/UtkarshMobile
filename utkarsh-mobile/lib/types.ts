@@ -221,10 +221,23 @@ export interface Toast {
   tone: Tone;
 }
 
+/** A signed-out account's saved data, kept so each email has its own lines and history. */
+export interface AccountData {
+  user: User;
+  lines: AccountLine[];
+  orders: Order[];
+  payments: Payment[];
+  activations: Activation[];
+}
+
 export interface AppState {
   version: 1;
   cart: Cart;
   user: User | null;
+  /** Email that owns the lines/orders/payments/activations currently in state. */
+  accountEmail: string | null;
+  /** Other accounts' data, swapped in when that email signs in. */
+  accounts: Record<string, AccountData>;
   lines: AccountLine[];
   orders: Order[];
   payments: Payment[];

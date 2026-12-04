@@ -33,7 +33,7 @@ export function AgentPortal() {
 
   if (!hydrated) {
     return (
-      <Section numeral="I." title="Agent portal">
+      <Section numeral="I.">
         <div className={shared.placeholder} aria-busy="true" aria-label="Loading the portal">
           <span />
           <span />
