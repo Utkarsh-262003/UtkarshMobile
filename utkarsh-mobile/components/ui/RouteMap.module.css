@@ -1,0 +1,80 @@
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.trunk {
+  stroke: var(--ink);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.route {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.draw {
+  animation: draw 1s var(--ease) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.train {
+  fill: var(--bg);
+}
+
+.station {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.hub {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.you {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+
+.youCore {
+  fill: var(--ink);
+}
+
+.label {
+  font: 600 13px var(--font-mono);
+  fill: var(--ink);
+}
+
+.sub {
+  font: 400 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  fill: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw {
+    animation: none;
+  }
+  .train {
+    display: none;
+  }
+}

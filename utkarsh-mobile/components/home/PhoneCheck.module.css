@@ -1,0 +1,58 @@
+.tool {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  min-width: 0;
+}
+
+.title {
+  font: 500 30px / 1.1 var(--font-display);
+}
+
+.text {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-2);
+  align-items: start;
+}
+
+.out {
+  min-height: 92px;
+  display: grid;
+  gap: var(--s-2);
+  align-content: start;
+  padding-top: var(--s-2);
+}
+
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font: 500 24px / 1.2 var(--font-display);
+}
+
+.compatible svg {
+  color: var(--ok);
+}
+
+.limited svg,
+.locked svg {
+  color: var(--warn);
+}
+
+.incompatible svg {
+  color: var(--err);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: var(--t-sm);
+}

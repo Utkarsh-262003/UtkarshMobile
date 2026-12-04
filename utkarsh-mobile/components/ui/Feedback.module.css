@@ -1,0 +1,174 @@
+.notice {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: var(--s-3);
+  align-items: start;
+  padding: var(--s-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--bg-3);
+}
+
+.noticeIcon {
+  margin-top: 1px;
+}
+
+.noticeBody {
+  min-width: 0;
+  display: grid;
+  gap: var(--s-1);
+}
+
+.noticeTitle {
+  font-weight: 700;
+}
+
+.noticeText {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+
+.noticeAction {
+  align-self: center;
+}
+
+.neutral .noticeIcon {
+  color: var(--ink-2);
+}
+
+.success {
+  background: var(--ok-bg);
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
+}
+
+.success .noticeIcon {
+  color: var(--ok);
+}
+
+.warning {
+  background: var(--warn-bg);
+  border-color: color-mix(in srgb, var(--warn) 35%, transparent);
+}
+
+.warning .noticeIcon {
+  color: var(--warn);
+}
+
+.error {
+  background: var(--err-bg);
+  border-color: color-mix(in srgb, var(--err) 40%, transparent);
+}
+
+.error .noticeIcon {
+  color: var(--err);
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 1px 9px 0;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rule);
+  font: 600 11px / 1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.b-success {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+  background: var(--ok-bg);
+}
+
+.b-warning {
+  color: var(--warn);
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+  background: var(--warn-bg);
+}
+
+.b-error {
+  color: var(--err);
+  border-color: color-mix(in srgb, var(--err) 45%, transparent);
+  background: var(--err-bg);
+}
+
+/* RouteDot */
+.dot {
+  display: inline-block;
+  flex: none;
+  border-radius: 50%;
+}
+
+.ring {
+  display: inline-block;
+  flex: none;
+  border-radius: 50%;
+  border: 3px solid;
+  background: var(--bg);
+}
+
+.routeLine {
+  display: inline-block;
+  flex: none;
+  width: 22px;
+  height: 5px;
+  border-radius: 3px;
+}
+
+/* Meter */
+.meter {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.meterHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.meterLabel {
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+
+.meterValue {
+  font: 600 var(--t-sm) / 1.2 var(--font-mono);
+}
+
+.meterOf {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.track {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  border-radius: 4px;
+  transition: transform 700ms var(--ease);
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--bg);
+  opacity: 0.8;
+}

@@ -1,0 +1,218 @@
+/* The board is a physical sign: dark in both themes. */
+.board {
+  background: var(--sign);
+  color: var(--sign-ink);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  font-family: var(--font-mono);
+  min-width: 0;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  padding-bottom: var(--s-5);
+  border-bottom: 1px solid var(--sign-rule);
+}
+
+.zipLabel {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--sign-dim);
+}
+
+.input {
+  width: 180px;
+  height: 48px;
+  padding: 2px var(--s-4) 0;
+  background: #0a0908;
+  border: 1px solid var(--sign-rule);
+  border-radius: var(--r-sm);
+  color: var(--sign-ink);
+  font: 600 22px / 1 var(--font-mono);
+  letter-spacing: 0.22em;
+}
+
+.input::placeholder {
+  color: #5f584c;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--sign-ink);
+  outline-offset: 2px;
+}
+
+.go {
+  height: 48px;
+  padding: 2px var(--s-5) 0;
+  border: 1px solid var(--sign-ink);
+  border-radius: var(--r-sm);
+  background: var(--sign-ink);
+  color: #15130f;
+  font: 800 15px / 1 var(--font-ui);
+  white-space: nowrap;
+}
+
+.go:hover {
+  background: transparent;
+  color: var(--sign-ink);
+}
+
+.go:active {
+  transform: translateY(1px);
+}
+
+.go:focus-visible {
+  outline-color: var(--sign-ink);
+}
+
+.tests {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--sign-dim);
+}
+
+.chip {
+  height: 30px;
+  padding: 2px var(--s-3) 0;
+  border: 1px solid var(--sign-rule);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: #d8d1c3;
+  font: 400 12px / 1 var(--font-mono);
+}
+
+.chip:hover {
+  border-color: var(--sign-ink);
+  color: var(--sign-ink);
+}
+
+.chip:active {
+  transform: translateY(1px);
+}
+
+.chip:focus-visible {
+  outline-color: var(--sign-ink);
+}
+
+.error {
+  margin-top: var(--s-3);
+  font-size: 13px;
+  color: var(--sign-err);
+}
+
+.tableWrap {
+  margin-top: var(--s-2);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: var(--s-3) var(--s-2);
+  text-align: left;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sign-dim);
+}
+
+.table td {
+  padding: var(--s-3) var(--s-2);
+  border-top: 1px solid #221f1a;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  vertical-align: top;
+}
+
+.older td {
+  opacity: 0.55;
+  font-size: 15px;
+}
+
+.dim {
+  color: #6f685c;
+}
+
+.ok {
+  color: var(--sign-ok);
+}
+
+.warn {
+  color: var(--sign-warn);
+}
+
+.err {
+  color: var(--sign-err);
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--sign-rule);
+  font: 400 13px / 1.5 var(--font-ui);
+  color: #cfc8ba;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--sign-ink);
+  font: 700 var(--t-sm) / 1 var(--font-ui);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+.more:focus-visible {
+  outline-color: var(--sign-ink);
+}
+
+@media (max-width: 720px) {
+  .optional {
+    display: none;
+  }
+  .tests {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .board {
+    padding: var(--s-4);
+  }
+  .input {
+    width: 100%;
+  }
+  .go {
+    flex: 1;
+  }
+  .table td {
+    font-size: 13px;
+    padding-inline: var(--s-1);
+  }
+  .older td {
+    font-size: 12px;
+  }
+  .table th {
+    padding-inline: var(--s-1);
+  }
+}

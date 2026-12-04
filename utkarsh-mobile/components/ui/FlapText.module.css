@@ -1,0 +1,34 @@
+.flaps {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.flap {
+  position: relative;
+  display: inline-block;
+  min-width: 0.78em;
+  padding: 0.06em 0.06em 0;
+  text-align: center;
+  background: var(--sign-2);
+  border-radius: 2px;
+  line-height: 1.25;
+}
+
+.flap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgb(0 0 0 / 0.55);
+}
+
+.gap {
+  display: inline-block;
+  width: 0.4em;
+}

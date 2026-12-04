@@ -1,0 +1,26 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 40px;
+  padding: 0 var(--s-3);
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: transparent;
+  font: 600 var(--t-sm) / 1 var(--font-ui);
+  color: var(--ink);
+  white-space: nowrap;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.toggle:hover {
+  border-color: var(--rule);
+}
+
+.toggle:active {
+  transform: translateY(1px);
+}
+
+.text {
+  padding-top: 2px;
+}

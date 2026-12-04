@@ -1,0 +1,70 @@
+.letter {
+  border-top: 1px solid var(--ink);
+  min-width: 0;
+}
+
+.msg {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.msg p {
+  font-size: var(--t-md);
+}
+
+.them p {
+  font: 500 22px / 1.35 var(--font-display);
+}
+
+.who {
+  font: 400 11px / 2 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+}
+
+.ask {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+  padding-top: var(--s-5);
+}
+
+.prompt {
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+}
+
+.chip {
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  font-size: var(--t-sm);
+  color: var(--ink);
+}
+
+.chip:hover {
+  border-bottom-color: var(--ink);
+  color: var(--wine);
+}
+
+.chip:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 560px) {
+  .msg {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
